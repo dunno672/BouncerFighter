@@ -13,7 +13,8 @@ public class UppercutPassive : Passive
     }
 
     public override void OnHitCollision(FighterLogic owner, Collision2D collision)
-    {   if (!IsActive) return;
+    {   
+        if (!IsActive) return;
         if (collision.gameObject.CompareTag("Fighter") && collision.transform.position.y > owner.transform.position.y)
         {   
             TriggerPassive(collision.gameObject.GetComponent<IDamageable>());

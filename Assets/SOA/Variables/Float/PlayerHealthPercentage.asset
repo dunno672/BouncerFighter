@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880e535800484504a4df9c1087c467d4, type: 3}
   m_Name: PlayerHealthPercentage
   m_EditorClassIdentifier: Kassets.Base::Kadinche.Kassets.Variable.FloatVariable
-  buffered: 0
-  _value: 0
-  variableEventType: 0
-  autoResetValue: 0
+  buffered: 1
+  _value: 1
+  variableEventType: 1
+  autoResetValue: 1

@@ -3,7 +3,7 @@ public abstract class Passive : ScriptableObject
 {
     public string PassiveName;
     public bool IsActive = true;
-    public bool TakeDamageOverided = false;
+    public bool TakeDamageOveridden = false;
     public void SetActivePassive(bool active)
     {
         IsActive = active;
