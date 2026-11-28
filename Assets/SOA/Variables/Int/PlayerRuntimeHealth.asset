@@ -9,8 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec577f325f4749bbaaf4e76595c4d8a5, type: 3}
-  m_Name: IntEvent
-  m_EditorClassIdentifier: Kassets.Base::Kadinche.Kassets.EventSystem.IntGameEvent
+  m_Script: {fileID: 11500000, guid: ea94cbab76ba4a80b39aaaafaa72a330, type: 3}
+  m_Name: PlayerRuntimeHealth
+  m_EditorClassIdentifier: Kassets.Base::Kadinche.Kassets.Variable.IntVariable
   buffered: 0
-  _value: 0
+  _value: 120
+  variableEventType: 1
+  autoResetValue: 1
