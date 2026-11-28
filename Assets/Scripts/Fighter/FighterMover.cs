@@ -17,4 +17,5 @@ public class FighterMover : MonoBehaviour
     {
         rb.linearVelocity = rb.linearVelocity.normalized * baseSpeed;
     }
+    public void BaseSpeed(float speed) => baseSpeed = speed;
 }

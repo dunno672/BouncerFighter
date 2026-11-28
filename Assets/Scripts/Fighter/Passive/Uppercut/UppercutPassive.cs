@@ -7,17 +7,17 @@ public class UppercutPassive : Passive
     {
         PassiveName = "Uppercut";
     }
-    protected void TriggerPassive(IDamageable IEnemy)
+    protected void TriggerPassive(FighterLogic fighter)
     {
-        IEnemy.TakeDamage(damage);
+        fighter?.TakeDamage(damage);
     }
 
     public override void OnHitCollision(FighterLogic owner, Collision2D collision)
     {   
         if (!IsActive) return;
-        if (collision.gameObject.CompareTag("Fighter") && collision.transform.position.y > owner.transform.position.y)
+        if (collision.gameObject.CompareTag("Fighter") && collision.transform.position.y > owner.transform.position.y + 0.5f)
         {   
-            TriggerPassive(collision.gameObject.GetComponent<IDamageable>());
+            TriggerPassive(collision.gameObject.GetComponent<FighterLogic>());
         }
     }
     

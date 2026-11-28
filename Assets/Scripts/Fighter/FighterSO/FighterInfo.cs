@@ -5,5 +5,6 @@ public class FighterInfo : ScriptableObject
 {
     public string fighterName;
     public int maxHealth;
+    public float baseSpeed;
     public Passive passive;
 }

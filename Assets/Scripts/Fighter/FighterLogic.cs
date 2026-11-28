@@ -1,33 +1,32 @@
-using DG.Tweening;
-using Kadinche.Kassets.Variable;
 using UnityEngine;
 
-public class FighterLogic : MonoBehaviour, IDamageable
-{   
+public class FighterLogic : MonoBehaviour
+{
     [Header("Info")]
     [SerializeField] private FighterInfo fighterInfo;
     [Header("Health")]
-    [SerializeField] private IntVariable currentHealth;
-    [SerializeField] private FloatVariable healthPercentage; 
+    [SerializeField] private int currentHealth;
     private Passive runtimePassive;
     private Transform target;
-
     [Header("Visual")]
-    [SerializeField] float punchVFXDuration = 0.3f;
-    private Transform visualTransform;
-    private Vector3 visualOriginalScale;
-    private SpriteRenderer fighterSpriteRenderer;
-
+    private SpriteRenderer visualSpriteRenderer;
+    //VFX
+    private FighterVFX fighterVFX;
+    //UI
+    private HealthBarUI healthBarUI;
     void Awake()
-    {
+    {   
+        //Info
         gameObject.name += " " + fighterInfo.fighterName;
-        currentHealth.Value = fighterInfo.maxHealth;
-        healthPercentage.Value = 1f;
+        currentHealth = fighterInfo.maxHealth;
+        GetComponent<FighterMover>().BaseSpeed(fighterInfo.baseSpeed);
         runtimePassive = Instantiate(fighterInfo.passive);
         //Visual
-        visualTransform = transform.Find("Visual");
-        visualOriginalScale = visualTransform.transform.localScale;
-        fighterSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        //VFX
+        fighterVFX = GetComponentInChildren<FighterVFX>();
+        //UI
+        healthBarUI = GetComponentInChildren<HealthBarUI>();
     }
     void Start()
     {   
@@ -55,35 +54,37 @@ public class FighterLogic : MonoBehaviour, IDamageable
     void OnCollisionEnter2D(Collision2D collision)
     {
         runtimePassive.OnHitCollision(this, collision);
-        //Punch VFX
-        visualTransform.DOKill();
-        visualTransform.localScale = visualOriginalScale;
-        visualTransform.DOPunchScale(new Vector3(0.1f, -0.1f, 0f), punchVFXDuration, 1, 0.2f);
+        //VFX
+        fighterVFX.PlayPunchVFX();
     }
     public void TakeDamage(int damage)
     {   
         if (runtimePassive.TakeDamageOveridden) {
             runtimePassive.OnTakeDamage(this, damage);
         } else {
-            currentHealth.Value = Mathf.Max(0, currentHealth.Value - damage);
+            currentHealth = Mathf.Max(0, currentHealth - damage);
             Debug.Log(gameObject.name + $" taken {damage} damage!");
         }
-        UpdateHealthPercentage();
+        OnHealthChanged();
+        //VFX
+        fighterVFX.PlayFlashVFX();
+        fighterVFX.PlayHitStopVFX();
     }
     public void Healing(int amount)
     {
-        currentHealth.Value = Mathf.Min(fighterInfo.maxHealth, currentHealth.Value + amount);
+        currentHealth = Mathf.Min(fighterInfo.maxHealth, currentHealth + amount);
         Debug.Log(gameObject.name + $" healed {amount} health!");
-        UpdateHealthPercentage();
+        OnHealthChanged();
     }
     void FacingVisualToTarget()
     {   
         if (target == null) return;
-        fighterSpriteRenderer.flipY = transform.position.x < target.position.x;
+        visualSpriteRenderer.flipY = transform.position.x < target.position.x;
     }
-    void UpdateHealthPercentage()
+    void OnHealthChanged()
     {
-        healthPercentage.Value = (float)currentHealth.Value / fighterInfo.maxHealth;
-        Debug.Log($"{gameObject.name} has {healthPercentage.Value*100}% health left");
+        float healthPercentage = (float)currentHealth / fighterInfo.maxHealth;
+        Debug.Log($"{gameObject.name} has {healthPercentage*100}% health left");
+        healthBarUI.UpdateHealthUI(healthPercentage);
     }
 }
