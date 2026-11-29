@@ -7,4 +7,6 @@ public class FighterInfo : ScriptableObject
     public int maxHealth;
     public float baseSpeed;
     public Passive passive;
+    public Skill primarySkill;
+    public Skill secondarySkill;
 }

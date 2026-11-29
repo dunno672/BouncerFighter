@@ -1,32 +1,50 @@
+using Kadinche.Kassets.EventSystem;
 using UnityEngine;
 
 public class FighterLogic : MonoBehaviour
-{
+{   
+    [Header("Events")] 
+    [SerializeField] private GameEvent OnWinning;
     [Header("Info")]
     [SerializeField] private FighterInfo fighterInfo;
     [Header("Health")]
     [SerializeField] private int currentHealth;
-    private Passive runtimePassive;
-    private Transform target;
+    private PassiveController passiveController;
+    private SkillController skillController;
     [Header("Visual")]
     private SpriteRenderer visualSpriteRenderer;
     //VFX
     private FighterVFX fighterVFX;
     //UI
     private HealthBarUI healthBarUI;
+    //Other
+    private Vector3 originalPostion;
+    private Transform target;
     void Awake()
     {   
         //Info
         gameObject.name += " " + fighterInfo.fighterName;
-        currentHealth = fighterInfo.maxHealth;
-        GetComponent<FighterMover>().BaseSpeed(fighterInfo.baseSpeed);
-        runtimePassive = Instantiate(fighterInfo.passive);
+        GetComponent<FighterMover>().SetBaseSpeed(fighterInfo.baseSpeed);
+        passiveController = GetComponent<PassiveController>();
+        skillController = GetComponent<SkillController>();
+            //Passive
+            passiveController.SetFighterLogic(this);
+            passiveController.SetPassive(fighterInfo.passive);
+            //Skill
+            skillController.SetFighterLogic(this);
+            skillController.SetPrimary(fighterInfo.primarySkill);
+            //skillController.SetSecondary(fighterInfo.secondarySkill);
         //Visual
         visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         //VFX
         fighterVFX = GetComponentInChildren<FighterVFX>();
         //UI
         healthBarUI = GetComponentInChildren<HealthBarUI>();
+    }
+    void OnEnable()
+    {   
+        currentHealth = fighterInfo.maxHealth;
+        originalPostion = transform.position;
     }
     void Start()
     {   
@@ -47,24 +65,18 @@ public class FighterLogic : MonoBehaviour
     }
     void Update()
     {
-        runtimePassive.OnTick(this, Time.deltaTime);
         //Visual
         FacingVisualToTarget();
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        runtimePassive.OnHitCollision(this, collision);
         //VFX
         fighterVFX.PlayPunchVFX();
     }
     public void TakeDamage(int damage)
-    {   
-        if (runtimePassive.TakeDamageOveridden) {
-            runtimePassive.OnTakeDamage(this, damage);
-        } else {
-            currentHealth = Mathf.Max(0, currentHealth - damage);
-            Debug.Log(gameObject.name + $" taken {damage} damage!");
-        }
+    {
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        Debug.Log(gameObject.name + $" taken {damage} damage!");
         OnHealthChanged();
         //VFX
         fighterVFX.PlayFlashVFX();
@@ -86,5 +98,10 @@ public class FighterLogic : MonoBehaviour
         float healthPercentage = (float)currentHealth / fighterInfo.maxHealth;
         Debug.Log($"{gameObject.name} has {healthPercentage*100}% health left");
         healthBarUI.UpdateHealthUI(healthPercentage);
+    }
+    public void Reset()
+    {   
+        transform.position = originalPostion;
+        currentHealth = fighterInfo.maxHealth;
     }
 }

@@ -202,7 +202,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 0.85, z: 1}
+  m_LocalScale: {x: 1, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2915021738984000122}
@@ -350,7 +350,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fa97b1e17d49e64fb7f0c3ac04a204c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PunchVFX
-  punchVFXDuration: 0.3
+  punchVFXDuration: 0.2
 --- !u!1 &6767848944170740226
 GameObject:
   m_ObjectHideFlags: 0
@@ -455,7 +455,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69825378d23f2b741ae85bb43abd792f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashVFX
-  startAlpha: 0.8
+  startAlpha: 0.9
 --- !u!1 &6862761257881952852
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,7 +492,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.75}
+  m_AnchoredPosition: {x: 0, y: 1.7}
   m_SizeDelta: {x: 1.75, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &2837176351731328289
@@ -645,6 +645,7 @@ GameObject:
   - component: {fileID: 3652407190861548434}
   - component: {fileID: 2778316571729741267}
   - component: {fileID: 7371623220975594755}
+  - component: {fileID: 8622253710863600303}
   - component: {fileID: 150976350739962749}
   - component: {fileID: 7436627195795239320}
   - component: {fileID: 1964691186243024904}
@@ -664,7 +665,7 @@ Transform:
   m_GameObject: {fileID: 8858764164844045326}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -696,6 +697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20bd81c3f045c5545b9ba43e9b2b81bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterLogic
+  OnWinning: {fileID: 0}
   fighterInfo: {fileID: 11400000, guid: 48044ba67ec775047962da0323df9825, type: 2}
   currentHealth: 0
 --- !u!114 &7371623220975594755
@@ -712,6 +714,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FighterMover
   baseSpeed: 5
   direction: {x: 1, y: -0.5}
+--- !u!114 &8622253710863600303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8858764164844045326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fb72ec000538f34f9bdfe2f9fbb304d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveController
 --- !u!50 &150976350739962749
 Rigidbody2D:
   serializedVersion: 5
@@ -774,7 +788,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1.7}
+  m_Size: {x: 1, y: 1.5}
   m_Direction: 0
 --- !u!210 &1964691186243024904
 SortingGroup:

@@ -16,3 +16,4 @@ MonoBehaviour:
   maxHealth: 120
   baseSpeed: 5
   passive: {fileID: 11400000, guid: 40fb42a46c36c5143b9dffa82f778ed0, type: 2}
+  primarySkill: {fileID: 11400000, guid: 8f7d46ff8b309ed478428cc125095afa, type: 2}
