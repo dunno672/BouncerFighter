@@ -14,6 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JabPrimary
   IsActive: 1
   cooldown: 0
-  jabAimPrefab: {fileID: 7645737375200345795, guid: 5b4353aa11bed6f4aad240981dc26315, type: 3}
-  jabExecutePrefab: {fileID: 3421304061644359786, guid: 8abf43a45d177a54e95b4525d09f849a, type: 3}
-  force: 2
+  damage: 10
+  jabPrefab: {fileID: 7851308850492737049, guid: c9095d58ef6921247a9a95ac27565142, type: 3}

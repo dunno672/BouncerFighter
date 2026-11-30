@@ -3,45 +3,47 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewPrimarySkill", menuName = "FighterSO/PrimarySkill/Jab")]
 public class JabPrimary : Skill
 {   
-    [SerializeField] private GameObject jabAimPrefab;
-    [SerializeField] private GameObject jabExecutePrefab;
-    [SerializeField] private float force;
-    private GameObject jabAim;
-    private GameObject jabExecute;
+    [SerializeField] private GameObject jabPrefab;
+    private GameObject jab, hitzone, hitbox, visual;
     public override void Initialize(FighterLogic owner)
     {
-        jabAim = Instantiate(jabAimPrefab, owner.transform);
-        jabExecute = Instantiate(jabExecutePrefab, owner.transform);
-        jabExecute.GetComponent<IAttack>().SetForce(force);
-        jabAim.SetActive(false);
-        jabExecute.SetActive(false);
+        jab = Instantiate(jabPrefab, owner.transform);
+        hitzone = jab.transform.Find("Hitzone").gameObject; hitzone.SetActive(false);
+        hitbox = jab.transform.Find("Hitbox").gameObject; hitbox.SetActive(false);
+        visual = jab.transform.Find("Visual").gameObject; visual.SetActive(false);
     }
     public override void Dispose()
     {
-        Destroy(jabAim);
-        Destroy(jabExecute);
+        Destroy(jab);
     }
     public override void StartAiming()
     {
-        jabAim.SetActive(true);
+        hitzone.SetActive(true);
     }
     public override void Aiming(Vector2 direction)
     {   
-        jabAim.transform.right = direction;
+        jab.transform.right = direction;
     }
     public override void StopAiming()
     {
-        jabAim.SetActive(false);
+        hitzone.SetActive(false);
     }
     public override void Execute(FighterLogic owner, Vector2 direction)
     {
-        jabExecute.transform.right = direction;
-        owner.StartCoroutine(ExecuteRoutine(jabExecute));
+        owner.StartCoroutine(HitboxRoutine(hitbox));
+        owner.StartCoroutine(VisualAnimationRoutine(visual.GetComponent<Animator>()));
     }
-    IEnumerator ExecuteRoutine(GameObject jab)
+    IEnumerator VisualAnimationRoutine(Animator animator)
+    {   
+        visual.SetActive(true);
+        animator.SetTrigger("triggerJabing");
+        yield return new WaitForSeconds(0.15f);
+        visual.SetActive(false);
+    }
+    IEnumerator HitboxRoutine(GameObject jab)
     {
         jab.SetActive(true);
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForFixedUpdate();
         jab.SetActive(false);
     }
 }

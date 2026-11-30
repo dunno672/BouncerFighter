@@ -3,6 +3,7 @@ public abstract class Skill : ScriptableObject
 {   
     public bool IsActive = true;
     public float cooldown;
+    public int damage;
     public virtual void Initialize(FighterLogic owner) {}
     public virtual void Dispose() {}
     public virtual void StartAiming() {}
