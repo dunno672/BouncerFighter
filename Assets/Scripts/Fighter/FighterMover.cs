@@ -20,6 +20,6 @@ public class FighterMover : MonoBehaviour
     public void SetBaseSpeed(float speed) => baseSpeed = speed;
     public void Knockback(Vector2 direction, float force)
     {
-        rb.AddForce(direction.normalized * force, ForceMode2D.Impulse);
+        rb.linearVelocity = direction.normalized * force;
     }
 }

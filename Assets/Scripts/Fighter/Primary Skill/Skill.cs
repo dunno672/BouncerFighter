@@ -6,7 +6,7 @@ public abstract class Skill : ScriptableObject
     public virtual void Initialize(FighterLogic owner) {}
     public virtual void Dispose() {}
     public virtual void StartAiming() {}
-    public virtual void Aiming(FighterLogic owner, Vector2 direction) {}
+    public virtual void Aiming(Vector2 direction) {}
     public virtual void StopAiming() {}
     public virtual void Execute(FighterLogic owner, Vector2 direction) {}
 }

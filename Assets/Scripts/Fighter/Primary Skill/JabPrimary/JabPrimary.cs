@@ -25,7 +25,7 @@ public class JabPrimary : Skill
     {
         jabAim.SetActive(true);
     }
-    public override void Aiming(FighterLogic owner, Vector2 direction)
+    public override void Aiming(Vector2 direction)
     {   
         jabAim.transform.right = direction;
     }
@@ -41,7 +41,7 @@ public class JabPrimary : Skill
     IEnumerator ExecuteRoutine(GameObject jab)
     {
         jab.SetActive(true);
-        yield return new WaitForEndOfFrame();
+        yield return new WaitForSeconds(0.2f);
         jab.SetActive(false);
     }
 }

@@ -646,6 +646,7 @@ GameObject:
   - component: {fileID: 2778316571729741267}
   - component: {fileID: 7371623220975594755}
   - component: {fileID: 8622253710863600303}
+  - component: {fileID: 5587256399121572438}
   - component: {fileID: 150976350739962749}
   - component: {fileID: 7436627195795239320}
   - component: {fileID: 1964691186243024904}
@@ -726,6 +727,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fb72ec000538f34f9bdfe2f9fbb304d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassiveController
+--- !u!114 &5587256399121572438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8858764164844045326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a9ecd8f54835b439bb72120f92eb9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillController
+  runtimePrimary: {fileID: 0}
+  runtimeSecondary: {fileID: 0}
 --- !u!50 &150976350739962749
 Rigidbody2D:
   serializedVersion: 5
