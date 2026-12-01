@@ -1,11 +1,11 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 public class FighterController : MonoBehaviour
 {   
     private PlayerControls playerControls;
     private FighterLogic fighterLogic;
     private SkillController skillController;
     private Vector2 primaryInput;
+    private Vector2 secondaryInput;
     void Awake()
     {   
         playerControls = new PlayerControls();
@@ -23,6 +23,16 @@ public class FighterController : MonoBehaviour
         playerControls.Player.UsePrimary.performed += context => {
             primaryInput = context.ReadValue<Vector2>();
             skillController.runtimePrimary.Aiming(primaryInput);
+        };
+        playerControls.Player.UseSecondary.started += _ => skillController.runtimeSecondary.StartAiming();
+        playerControls.Player.UseSecondary.canceled += _ =>
+        {
+            skillController.runtimeSecondary.StopAiming();
+            skillController.runtimeSecondary.Execute(fighterLogic, secondaryInput);
+        };
+        playerControls.Player.UseSecondary.performed += context => {
+            secondaryInput = context.ReadValue<Vector2>();
+            skillController.runtimeSecondary.Aiming(secondaryInput);
         };
     }
     void OnEnable()

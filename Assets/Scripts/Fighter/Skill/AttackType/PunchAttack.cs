@@ -7,11 +7,9 @@ public class PunchAttack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Fighter"))
         {
-            //FighterMover fighterMover = collision.gameObject.GetComponent<FighterMover>();
-            //fighterMover?.Knockback(transform.right, force);
-
             FighterLogic fighterLogic = collision.gameObject.GetComponent<FighterLogic>();
             fighterLogic.TakeDamage(skill.damage);
+            fighterLogic.Knockback(transform.right, skill.force, skill.impulse);
         }
     }
 }

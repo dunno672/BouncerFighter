@@ -18,22 +18,23 @@ public class FighterLogic : MonoBehaviour
     //UI
     private HealthBarUI healthBarUI;
     //Other
+    private FighterMover fighterMover;
     private Vector3 originalPostion;
     private Transform target;
     void Awake()
     {   
         //Info
         gameObject.name += " " + fighterInfo.fighterName;
-        GetComponent<FighterMover>().SetBaseSpeed(fighterInfo.baseSpeed);
+        fighterMover = GetComponent<FighterMover>();
+        fighterMover.SetBaseSpeed(fighterInfo.baseSpeed);
         passiveController = GetComponent<PassiveController>();
         skillController = GetComponent<SkillController>();
             //Passive
             passiveController.SetFighterLogic(this);
             passiveController.SetPassive(fighterInfo.passive);
             //Skill
-            skillController.SetFighterLogic(this);
             skillController.SetPrimary(fighterInfo.primarySkill);
-            //skillController.SetSecondary(fighterInfo.secondarySkill);
+            skillController.SetSecondary(fighterInfo.secondarySkill);
         //Visual
         visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         visualSpriteRenderer.sprite = fighterInfo.fighterSprite;
@@ -88,6 +89,10 @@ public class FighterLogic : MonoBehaviour
         currentHealth = Mathf.Min(fighterInfo.maxHealth, currentHealth + amount);
         Debug.Log(gameObject.name + $" healed {amount} health!");
         OnHealthChanged();
+    }
+    public void Knockback(Vector2 direction, float force, float impulse)
+    {
+        fighterMover.Knockback(direction, force, impulse);
     }
     void FacingVisualToTarget()
     {   

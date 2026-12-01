@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
-[CreateAssetMenu(fileName = "NewPrimarySkill", menuName = "FighterSO/PrimarySkill/Jab")]
-public class JabPrimary : Skill
+[CreateAssetMenu(fileName = "NewJabPrimary", menuName = "FighterSO/Skill/Jab")]
+public class Jab : Skill
 {   
     [SerializeField] private GameObject jabPrefab;
     private GameObject jab, hitzone, hitbox, visual;
@@ -33,6 +33,7 @@ public class JabPrimary : Skill
     {
         owner.StartCoroutine(HitboxRoutine(hitbox));
         visual.GetComponent<Animator>().SetTrigger("triggerJabing");
+        isAvailable = false;
     }
     IEnumerator HitboxRoutine(GameObject jab)
     {

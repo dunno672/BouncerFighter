@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 067d9c40e11b85c42add7d142b9cdb1f, type: 3}
   m_Name: BoxingMan
   m_EditorClassIdentifier: Assembly-CSharp::FighterInfo
-  fighterName: Boxer Man
+  fighterName: Boxing Man
   fighterSprite: {fileID: -3336573914845894527, guid: 98fe7b109d47c8f4190264b178da200a, type: 3}
   maxHealth: 120
   baseSpeed: 4
   passive: {fileID: 11400000, guid: 40fb42a46c36c5143b9dffa82f778ed0, type: 2}
   primarySkill: {fileID: 11400000, guid: 8f7d46ff8b309ed478428cc125095afa, type: 2}
-  secondarySkill: {fileID: 0}
+  secondarySkill: {fileID: 11400000, guid: 501906beb180b484983c1c48fa3bbc7e, type: 2}
