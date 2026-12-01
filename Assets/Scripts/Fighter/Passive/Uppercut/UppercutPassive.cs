@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 [CreateAssetMenu(fileName = "UppercutPassive", menuName = "FighterSO/Passive/Uppercut")]
 public class UppercutPassive : Passive
 {   
@@ -18,8 +19,14 @@ public class UppercutPassive : Passive
         if (collision.gameObject.CompareTag("Fighter") && collision.transform.position.y > owner.transform.position.y + 0.5f)
         {   
             TriggerPassive(collision.gameObject.GetComponent<FighterLogic>());
+            owner.StartCoroutine(UppercutRoutine(owner));
         }
     }
-    
-
+    IEnumerator UppercutRoutine(FighterLogic owner)
+    {   
+        Sprite tempSprite = owner.GetComponentInChildren<SpriteRenderer>().sprite;
+        owner.GetComponentInChildren<SpriteRenderer>().sprite = passiveSprite;
+        yield return new WaitForSeconds(1f/5f);
+        owner.GetComponentInChildren<SpriteRenderer>().sprite = tempSprite;
+    }
 }

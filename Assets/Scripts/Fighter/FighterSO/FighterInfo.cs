@@ -4,6 +4,7 @@ using UnityEngine;
 public class FighterInfo : ScriptableObject
 {
     public string fighterName;
+    public Sprite fighterSprite;
     public int maxHealth;
     public float baseSpeed;
     public Passive passive;

@@ -36,6 +36,7 @@ public class FighterLogic : MonoBehaviour
             //skillController.SetSecondary(fighterInfo.secondarySkill);
         //Visual
         visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        visualSpriteRenderer.sprite = fighterInfo.fighterSprite;
         //VFX
         fighterVFX = GetComponentInChildren<FighterVFX>();
         //UI
@@ -91,7 +92,7 @@ public class FighterLogic : MonoBehaviour
     void FacingVisualToTarget()
     {   
         if (target == null) return;
-        visualSpriteRenderer.flipY = transform.position.x < target.position.x;
+        visualSpriteRenderer.flipX = transform.position.x < target.position.x;
     }
     void OnHealthChanged()
     {

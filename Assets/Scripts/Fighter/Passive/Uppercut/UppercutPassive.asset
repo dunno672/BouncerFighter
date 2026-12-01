@@ -13,4 +13,7 @@ MonoBehaviour:
   m_Name: UppercutPassive
   m_EditorClassIdentifier: Assembly-CSharp::UppercutPassive
   passiveName: Uppercut
+  passiveSprite: {fileID: 7476346056465915624, guid: 3e30b3f946c07a8478f56d0f7ae62c77, type: 3}
+  isActive: 1
+  takeDamageOveridden: 0
   damage: 10

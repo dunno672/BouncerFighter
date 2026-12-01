@@ -171,7 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6412c4c5fead0ba45b5282a162846158, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterVFX
-  impactDuration: 0.033333335
+  impactDuration: 0.06666667
 --- !u!1 &6753881857552936957
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,7 +202,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 0.75, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2915021738984000122}
@@ -258,7 +258,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 1, g: 0.841038, b: 0.35283017, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -648,7 +648,7 @@ GameObject:
   - component: {fileID: 8622253710863600303}
   - component: {fileID: 5587256399121572438}
   - component: {fileID: 150976350739962749}
-  - component: {fileID: 7436627195795239320}
+  - component: {fileID: 4947301107005935966}
   - component: {fileID: 1964691186243024904}
   m_Layer: 0
   m_Name: Fighter
@@ -698,7 +698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20bd81c3f045c5545b9ba43e9b2b81bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterLogic
-  OnWinning: {fileID: 0}
+  OnWinning: {fileID: 11400000, guid: 76c5726d04cf3a84892fe2874c2dcabe, type: 2}
   fighterInfo: {fileID: 11400000, guid: 48044ba67ec775047962da0323df9825, type: 2}
   currentHealth: 0
 --- !u!114 &7371623220975594755
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f45cd50bc2d4fc418b6e915486d2083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterMover
-  baseSpeed: 5
+  baseSpeed: 4
   direction: {x: 1, y: -0.5}
 --- !u!114 &8622253710863600303
 MonoBehaviour:
@@ -768,8 +768,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!70 &7436627195795239320
-CapsuleCollider2D:
+--- !u!61 &4947301107005935966
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -803,8 +803,17 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1.5}
-  m_Direction: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.85, y: 1.5}
+  m_EdgeRadius: 0
 --- !u!210 &1964691186243024904
 SortingGroup:
   m_ObjectHideFlags: 0

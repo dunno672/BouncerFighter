@@ -10,7 +10,7 @@ public class JabPrimary : Skill
         jab = Instantiate(jabPrefab, owner.transform);
         hitzone = jab.transform.Find("Hitzone").gameObject; hitzone.SetActive(false);
         hitbox = jab.transform.Find("Hitbox").gameObject; hitbox.SetActive(false);
-        visual = jab.transform.Find("Visual").gameObject; visual.SetActive(false);
+        visual = jab.transform.Find("Visual").gameObject;
     }
     public override void Dispose()
     {
@@ -23,6 +23,7 @@ public class JabPrimary : Skill
     public override void Aiming(Vector2 direction)
     {   
         jab.transform.right = direction;
+        visual.GetComponent<SpriteRenderer>().flipY = direction.x < 0;
     }
     public override void StopAiming()
     {
@@ -31,14 +32,7 @@ public class JabPrimary : Skill
     public override void Execute(FighterLogic owner, Vector2 direction)
     {
         owner.StartCoroutine(HitboxRoutine(hitbox));
-        owner.StartCoroutine(VisualAnimationRoutine(visual.GetComponent<Animator>()));
-    }
-    IEnumerator VisualAnimationRoutine(Animator animator)
-    {   
-        visual.SetActive(true);
-        animator.SetTrigger("triggerJabing");
-        yield return new WaitForSeconds(0.15f);
-        visual.SetActive(false);
+        visual.GetComponent<Animator>().SetTrigger("triggerJabing");
     }
     IEnumerator HitboxRoutine(GameObject jab)
     {
