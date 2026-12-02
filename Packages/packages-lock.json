@@ -1,12 +1,5 @@
 {
   "dependencies": {
-    "com.kadinche.kassets": {
-      "version": "https://github.com/kadinche/Kassets.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "3243749b41d9dbc965b7d0ef26f48e8db87e123d"
-    },
     "com.unity.2d.animation": {
       "version": "13.0.6",
       "depth": 0,

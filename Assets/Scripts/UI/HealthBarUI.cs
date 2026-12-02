@@ -1,4 +1,3 @@
-using Kadinche.Kassets.Variable;
 using UnityEngine;
 using DG.Tweening;
 using System;

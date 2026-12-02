@@ -1,10 +1,9 @@
-using Kadinche.Kassets.EventSystem;
 using UnityEngine;
 
 public class FighterLogic : MonoBehaviour
 {   
     [Header("Events")] 
-    [SerializeField] private GameEvent OnWinning;
+    [SerializeField] private GameEvent<SoundData> OnSfxChannel;
     [Header("Info")]
     [SerializeField] private FighterInfo fighterInfo;
     [Header("Health")]
@@ -15,6 +14,8 @@ public class FighterLogic : MonoBehaviour
     private SpriteRenderer visualSpriteRenderer;
     //VFX
     private FighterVFX fighterVFX;
+    [Header("SFX")]
+    [SerializeField] private SoundData hitSfx;
     //UI
     private HealthBarUI healthBarUI;
     //Other
@@ -83,6 +84,8 @@ public class FighterLogic : MonoBehaviour
         //VFX
         fighterVFX.PlayFlashVFX();
         fighterVFX.PlayHitStopVFX();
+        //SFX
+        OnSfxChannel.Raise(hitSfx);
     }
     public void Healing(int amount)
     {

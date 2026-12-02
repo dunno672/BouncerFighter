@@ -4,6 +4,7 @@ using System.Collections;
 public class UppercutPassive : Passive
 {   
     [SerializeField] private int damage = 10;
+    private Sprite baseSprite;
     void Awake()
     {
         passiveName = "Uppercut";
@@ -15,18 +16,24 @@ public class UppercutPassive : Passive
 
     public override void OnHitCollision(FighterLogic owner, Collision2D collision)
     {   
+        if (baseSprite == null)
+        {
+            baseSprite = owner.GetComponentInChildren<SpriteRenderer>().sprite;
+        }
         if (!isActive) return;
         if (collision.gameObject.CompareTag("Fighter") && collision.transform.position.y > owner.transform.position.y + 0.5f)
         {   
             TriggerPassive(collision.gameObject.GetComponent<FighterLogic>());
-            owner.StartCoroutine(UppercutRoutine(owner));
+            
+            owner.StopAllCoroutines();
+            owner.StartCoroutine(PassiveCoroutine(owner));
         }
     }
-    IEnumerator UppercutRoutine(FighterLogic owner)
+    IEnumerator PassiveCoroutine(FighterLogic owner)
     {   
-        Sprite tempSprite = owner.GetComponentInChildren<SpriteRenderer>().sprite;
-        owner.GetComponentInChildren<SpriteRenderer>().sprite = passiveSprite;
-        yield return new WaitForSeconds(1f/5f);
-        owner.GetComponentInChildren<SpriteRenderer>().sprite = tempSprite;
+        SpriteRenderer spriteRenderer = owner.GetComponentInChildren<SpriteRenderer>();
+        spriteRenderer.sprite = passiveSprite;
+        yield return new WaitForSeconds(1/15f);
+        spriteRenderer.sprite = baseSprite;
     }
 }
