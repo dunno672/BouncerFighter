@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public class SkillController : MonoBehaviour
-{   
+{
     private FighterLogic fighterLogic;
     [HideInInspector] public Skill runtimePrimary;
     [HideInInspector] public Skill runtimeSecondary;

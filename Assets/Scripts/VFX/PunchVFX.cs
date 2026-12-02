@@ -12,7 +12,7 @@ public class PunchVFX : MonoBehaviour
     {
        transform.DOKill();
        transform.localScale = originalScale;
-       transform.DOPunchScale(new Vector3(0.15f, -0.15f, 0f), punchVFXDuration, 1, 0.4f);
+       transform.DOPunchScale(new Vector3(0.15f, -0.15f, 0f), punchVFXDuration, 1, 0.4f).SetEase(Ease.InOutElastic);
     }
     void OnDisable()
     {   
