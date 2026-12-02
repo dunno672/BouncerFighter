@@ -17,7 +17,7 @@ public class FighterLogic : MonoBehaviour
     [Header("SFX")]
     [SerializeField] private SoundData hitSfx;
     //UI
-    private HealthBarUI healthBarUI;
+    private FighterUI fighterUI;
     //Other
     private FighterMover fighterMover;
     private Vector3 originalPostion;
@@ -42,11 +42,12 @@ public class FighterLogic : MonoBehaviour
         //VFX
         fighterVFX = GetComponentInChildren<FighterVFX>();
         //UI
-        healthBarUI = GetComponentInChildren<HealthBarUI>();
+        fighterUI = GetComponentInChildren<FighterUI>();
     }
     void OnEnable()
     {   
         currentHealth = fighterInfo.maxHealth;
+        OnHealthChanged();
         originalPostion = transform.position;
     }
     void Start()
@@ -106,7 +107,7 @@ public class FighterLogic : MonoBehaviour
     {
         float healthPercentage = (float)currentHealth / fighterInfo.maxHealth;
         Debug.Log($"{gameObject.name} has {healthPercentage*100}% health left");
-        healthBarUI.UpdateHealthUI(healthPercentage);
+        fighterUI.UpdateHealthUI(healthPercentage, currentHealth);
     }
     public void Reset()
     {   

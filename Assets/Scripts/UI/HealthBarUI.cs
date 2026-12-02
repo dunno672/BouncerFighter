@@ -1,6 +1,5 @@
 using UnityEngine;
 using DG.Tweening;
-using System;
 public class HealthBarUI : MonoBehaviour
 {
     [SerializeField] private float healthChangeDuration = 0.15f;
@@ -13,7 +12,7 @@ public class HealthBarUI : MonoBehaviour
     {   
         fillTransform.DOKill();
     }
-    public void UpdateHealthUI(float healthPercentage)
+    public void UpdateHealthBarUI(float healthPercentage)
     {   
         fillTransform.DOKill();
         fillTransform.DOScaleX(healthPercentage, healthChangeDuration).SetEase(Ease.OutCubic);

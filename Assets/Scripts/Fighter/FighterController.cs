@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class FighterController : MonoBehaviour
 {   
+          
+    [SerializeField] private GameEvent<float> OnPrimarySkillCooldown;
+    [SerializeField] private GameEvent<float> OnSecondarySkillCooldown;
     private PlayerControls playerControls;
     private FighterLogic fighterLogic;
     private SkillController skillController;
@@ -25,7 +28,15 @@ public class FighterController : MonoBehaviour
         action.canceled += _ =>
         {   
             skill.StopAiming();
-            skill.Execute(fighterLogic, inputs[inputsIndex]);  
+            skill.Execute(fighterLogic, inputs[inputsIndex]);
+            if (inputsIndex == 0)
+            {
+                OnPrimarySkillCooldown.Raise(skill.cooldown);
+            }
+            else
+            {
+                OnSecondarySkillCooldown.Raise(skill.cooldown);
+            }
         };
         action.performed += context => {
             inputs[inputsIndex] = context.ReadValue<Vector2>();
