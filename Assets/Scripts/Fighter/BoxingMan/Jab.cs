@@ -16,20 +16,20 @@ public class Jab : Skill
     {
         Destroy(jab);
     }
-    public override void StartAiming()
+    protected override void OnStartAiming()
     {
         hitzone.SetActive(true);
     }
-    public override void Aiming(Vector2 direction)
-    {   
+    protected override void OnAiming(Vector2 direction)
+    {
         jab.transform.right = direction;
         visual.GetComponent<SpriteRenderer>().flipY = direction.x < 0;
     }
-    public override void StopAiming()
+    protected override void OnStopAiming()
     {
         hitzone.SetActive(false);
     }
-    public override void Execute(FighterLogic owner, Vector2 direction)
+    protected override void OnExecute(FighterLogic owner, Vector2 direction)
     {
         owner.StartCoroutine(HitboxRoutine(hitbox));
         visual.GetComponent<Animator>().SetTrigger("triggerJabing");

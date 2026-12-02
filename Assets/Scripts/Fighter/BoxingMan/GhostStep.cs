@@ -13,19 +13,19 @@ public class GhostStep : Skill
     {
         Destroy(arrow);
     }
-    public override void StartAiming()
+    protected override void OnStartAiming()
     {
         arrow.SetActive(true);
     }
-    public override void Aiming(Vector2 direction)
+    protected override void OnAiming(Vector2 direction)
     {
         arrow.transform.right = direction;
     }
-    public override void StopAiming()
+    protected override void OnStopAiming()
     {
         arrow.SetActive(false);
     }
-    public override void Execute(FighterLogic owner, Vector2 direction)
+    protected override void OnExecute(FighterLogic owner, Vector2 direction)
     {
         owner.Knockback(direction, force, impulse);
         isAvailable = false;

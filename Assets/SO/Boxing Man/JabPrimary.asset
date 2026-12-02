@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f03e2e59a78d8e4a83fabbdd43d1160, type: 3}
   m_Name: JabPrimary
   m_EditorClassIdentifier: Assembly-CSharp::JabPrimary
-  cooldown: 0
+  cooldown: 5
   isAvailable: 1
   damage: 10
   force: 10

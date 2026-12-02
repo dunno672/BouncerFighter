@@ -10,19 +10,28 @@ public abstract class Skill : ScriptableObject
     public virtual void Tick(FighterLogic owner, float dt)
     {
         if (isAvailable) return;
-        else {
-            cooldownTimer -= dt;
-            if (cooldownTimer <= 0)
-            {
-                isAvailable = true;
-                cooldownTimer = cooldown;
-            }
+        cooldownTimer -= dt;
+        if (cooldownTimer <= 0)
+        {
+            isAvailable = true;
+            cooldownTimer = cooldown;
         }
     }
     public virtual void Initialize(FighterLogic owner) {}
     public virtual void Dispose() {}
-    public virtual void StartAiming() {}
-    public virtual void Aiming(Vector2 direction) {}
-    public virtual void StopAiming() {}
-    public virtual void Execute(FighterLogic owner, Vector2 direction) {}
+    public void StartAiming() {if (!isAvailable) return; OnStartAiming();}
+    public void Aiming(Vector2 direction) {if (!isAvailable) return; OnAiming(direction);}
+    public void StopAiming() {if (!isAvailable) return; OnStopAiming();}
+    public void Execute(FighterLogic owner, Vector2 direction)
+    {
+        if (!isAvailable) return;
+
+        OnExecute(owner, direction);
+        isAvailable = false;
+        cooldownTimer = cooldown;
+    }
+    protected virtual void OnStartAiming() {}
+    protected virtual void OnStopAiming() {}
+    protected virtual void OnAiming(Vector2 direction) {}
+    protected virtual void OnExecute(FighterLogic owner, Vector2 direction) { }
 }

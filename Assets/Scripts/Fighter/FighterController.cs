@@ -1,11 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 public class FighterController : MonoBehaviour
 {   
     private PlayerControls playerControls;
     private FighterLogic fighterLogic;
     private SkillController skillController;
-    private Vector2 primaryInput;
-    private Vector2 secondaryInput;
+    private Vector2[] inputs = new Vector2[2];
     void Awake()
     {   
         playerControls = new PlayerControls();
@@ -14,25 +14,22 @@ public class FighterController : MonoBehaviour
     }
     void Start()
     {
-        playerControls.Player.UsePrimary.started += _ => skillController.runtimePrimary.StartAiming();
-        playerControls.Player.UsePrimary.canceled += _ =>
-        {
-            skillController.runtimePrimary.StopAiming();
-            skillController.runtimePrimary.Execute(fighterLogic, primaryInput);  
+        SetupInputs(skillController.runtimePrimary, playerControls.Player.UsePrimary, 0);
+        SetupInputs(skillController.runtimeSecondary, playerControls.Player.UseSecondary, 1);
+    }
+    private void SetupInputs(Skill skill, InputAction action, int inputsIndex)
+    {
+        action.started += _ => {
+            skill.StartAiming();
         };
-        playerControls.Player.UsePrimary.performed += context => {
-            primaryInput = context.ReadValue<Vector2>();
-            skillController.runtimePrimary.Aiming(primaryInput);
+        action.canceled += _ =>
+        {   
+            skill.StopAiming();
+            skill.Execute(fighterLogic, inputs[inputsIndex]);  
         };
-        playerControls.Player.UseSecondary.started += _ => skillController.runtimeSecondary.StartAiming();
-        playerControls.Player.UseSecondary.canceled += _ =>
-        {
-            skillController.runtimeSecondary.StopAiming();
-            skillController.runtimeSecondary.Execute(fighterLogic, secondaryInput);
-        };
-        playerControls.Player.UseSecondary.performed += context => {
-            secondaryInput = context.ReadValue<Vector2>();
-            skillController.runtimeSecondary.Aiming(secondaryInput);
+        action.performed += context => {
+            inputs[inputsIndex] = context.ReadValue<Vector2>();
+            skill.Aiming(inputs[inputsIndex]);
         };
     }
     void OnEnable()
