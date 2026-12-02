@@ -125,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab6783c47be0dbd4aa0ac7ae6521f377, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
-  healthChangeDuration: 0.15
+  healthChangeDuration: 0.2
 --- !u!1 &2974230403401174310
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,7 +701,7 @@ MonoBehaviour:
   m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 024eeb428ea1bb545a0b3972210386af, type: 2}
-  m_sharedMaterial: {fileID: -8630792319430332099, guid: 024eeb428ea1bb545a0b3972210386af, type: 2}
+  m_sharedMaterial: {fileID: 6326330062816305128, guid: 024eeb428ea1bb545a0b3972210386af, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
