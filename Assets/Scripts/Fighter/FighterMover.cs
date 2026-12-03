@@ -40,4 +40,10 @@ public class FighterMover : MonoBehaviour
             isKnockbacked = false;
         });
     }
+    public void StopFighterMovement()
+    {
+        rb.linearVelocity = Vector2.zero;
+        speed = 0f;
+        rb.bodyType = RigidbodyType2D.Static;
+    }
 }

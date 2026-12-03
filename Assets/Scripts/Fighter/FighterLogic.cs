@@ -10,8 +10,9 @@ public class FighterLogic : MonoBehaviour
     [SerializeField] private int currentHealth;
     private PassiveController passiveController;
     private SkillController skillController;
-    [Header("Visual")]
+    //[Header("Visual")]
     private SpriteRenderer visualSpriteRenderer;
+    private Animator visualAnimator;
     //VFX
     private FighterVFX fighterVFX;
     [Header("SFX")]
@@ -39,6 +40,7 @@ public class FighterLogic : MonoBehaviour
         //Visual
         visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         visualSpriteRenderer.sprite = fighterInfo.fighterSprite;
+        visualAnimator = GetComponentInChildren<Animator>();
         //VFX
         fighterVFX = GetComponentInChildren<FighterVFX>();
         //UI
@@ -87,6 +89,11 @@ public class FighterLogic : MonoBehaviour
         fighterVFX.PlayHitStopVFX();
         //SFX
         OnSfxChannel.Raise(hitSfx);
+
+        if (currentHealth <= 0)
+        {
+            FighterDied();
+        }
     }
     public void Healing(int amount)
     {
@@ -113,5 +120,14 @@ public class FighterLogic : MonoBehaviour
     {   
         transform.position = originalPostion;
         currentHealth = fighterInfo.maxHealth;
+    }
+    private void FighterDied()
+    {
+        Debug.Log(gameObject.name + " died!");
+        fighterMover.StopFighterMovement();
+        visualAnimator.SetTrigger("Die");
+        fighterUI.HideFighterUI();
+        passiveController.enabled = false;
+        skillController.enabled = false;
     }
 }

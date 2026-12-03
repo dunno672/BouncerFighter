@@ -14,4 +14,9 @@ public class FighterUI : MonoBehaviour
         healthTextUI.UpdateHealthTextUI(currentHealth);
         healthBarUI.UpdateHealthBarUI(healthPercentage);
     }
+    public void HideFighterUI()
+    {
+        healthBarUI.gameObject.SetActive(false);
+        healthTextUI.gameObject.SetActive(false);
+    }
 }
