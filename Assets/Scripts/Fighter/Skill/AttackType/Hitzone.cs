@@ -31,6 +31,6 @@ public class Hitzone : MonoBehaviour, IHitzone
     }
     public void SetHitzoneVisual(bool state)
     {
-        spriteRenderer.enabled = state;
+        if (spriteRenderer != null) spriteRenderer.enabled = state;
     }
 }

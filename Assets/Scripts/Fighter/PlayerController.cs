@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-public class FighterController : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {   
           
     [SerializeField] private GameEvent<float> OnPrimarySkillCooldown;

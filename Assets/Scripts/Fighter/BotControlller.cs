@@ -53,9 +53,11 @@ public class BotControlller : MonoBehaviour
     {   
         hitzone.SetHitzoneVisual(true);
         skill.Aiming(lastDirection);
+        isUsingSkill = true;
         yield return new WaitForSecondsRealtime(windupDuration);
         hitzone.SetHitzoneVisual(false);
         skill.StopAiming();
+        isUsingSkill = false;
         skill.Execute(fighterLogic, lastDirection);
     }
 }

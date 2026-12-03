@@ -126,10 +126,14 @@ public class FighterLogic : MonoBehaviour
         Debug.Log(gameObject.name + " died!");
         fighterMover.StopFighterMovement();
         visualAnimator.SetTrigger("Die");
+        transform.Find("Visual/VFX/VanishingAnim")?.GetComponent<Animator>().SetTrigger("Die");
+        GetComponent<Collider2D>().enabled = false;
         fighterUI.HideFighterUI();
         visualSpriteRenderer.flipY = visualSpriteRenderer.flipX;
         target = null;
-        passiveController.enabled = false;
-        skillController.enabled = false;
+        TryGetComponent<BotControlller>(out BotControlller botController);
+        if (botController != null) botController.enabled = false;
+        TryGetComponent<PlayerController>(out PlayerController playerController);
+        if (playerController != null) playerController.enabled = false;
     }
 }

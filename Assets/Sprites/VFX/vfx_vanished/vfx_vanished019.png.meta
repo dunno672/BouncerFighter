@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: 9e1bf5a3ef873824e8392dc5a455db05
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 668749074775611602
+    second: vfx_vanished019_0
+  - first:
+      213: 2603990390510163705
+    second: vfx_vanished019_1
+  - first:
+      213: 6394617050671232007
+    second: vfx_vanished019_2
+  - first:
+      213: 7403402819839259592
+    second: vfx_vanished019_3
+  - first:
+      213: 1923006336132664606
+    second: vfx_vanished019_4
+  - first:
+      213: -4888621592084929273
+    second: vfx_vanished019_5
+  - first:
+      213: 142064429740098260
+    second: vfx_vanished019_6
+  - first:
+      213: 456481944416780654
+    second: vfx_vanished019_7
+  - first:
+      213: 4427981639612493653
+    second: vfx_vanished019_8
+  - first:
+      213: -2390546988282222483
+    second: vfx_vanished019_9
+  - first:
+      213: -6582821147434156313
+    second: vfx_vanished019_10
+  - first:
+      213: 3337077163476878604
+    second: vfx_vanished019_11
+  - first:
+      213: 3941808803833471134
+    second: vfx_vanished019_12
+  - first:
+      213: -7603828204348781777
+    second: vfx_vanished019_13
+  - first:
+      213: 7062786102385060960
+    second: vfx_vanished019_14
+  - first:
+      213: -5167012229483807379
+    second: vfx_vanished019_15
+  - first:
+      213: -7637861060229410736
+    second: vfx_vanished019_16
+  - first:
+      213: -5647258214435297677
+    second: vfx_vanished019_17
+  - first:
+      213: 5748863977290201905
+    second: vfx_vanished019_18
+  - first:
+      213: 8480610929516795585
+    second: vfx_vanished019_19
+  - first:
+      213: 366456655307023718
+    second: vfx_vanished019_20
+  - first:
+      213: -4829648087305735396
+    second: vfx_vanished019_21
+  - first:
+      213: 6517586858055442206
+    second: vfx_vanished019_22
+  - first:
+      213: -4732868755413054085
+    second: vfx_vanished019_23
+  - first:
+      213: 8665945546251753689
+    second: vfx_vanished019_24
+  - first:
+      213: 3454090352273179643
+    second: vfx_vanished019_25
+  - first:
+      213: -2521896270132400913
+    second: vfx_vanished019_26
+  - first:
+      213: 9011598198001426983
+    second: vfx_vanished019_27
+  - first:
+      213: 8162957529636677130
+    second: vfx_vanished019_28
+  - first:
+      213: -6214733764071614702
+    second: vfx_vanished019_29
+  - first:
+      213: 1499290226770805742
+    second: vfx_vanished019_30
+  - first:
+      213: -2658556121748289019
+    second: vfx_vanished019_31
+  - first:
+      213: 8997766255845819671
+    second: vfx_vanished019_32
+  - first:
+      213: 3899383458429206248
+    second: vfx_vanished019_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_vanished019_0
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 490
+        width: 42
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d81fd58dbfd74900800000000000000
+      internalID: 668749074775611602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_1
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 539
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f693e0b67b332420800000000000000
+      internalID: 2603990390510163705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_2
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 484
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7043ae3d35e3eb850800000000000000
+      internalID: 6394617050671232007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_3
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 492
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3f4a5c3ab2eb660800000000000000
+      internalID: 7403402819839259592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 322
+        width: 178
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d430ef214efaa10800000000000000
+      internalID: 1923006336132664606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_5
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 496
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70529722090282cb0800000000000000
+      internalID: -4888621592084929273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_6
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 468
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d280ed98d6b8f100800000000000000
+      internalID: 142064429740098260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_7
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 486
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61875fe8efb55600800000000000000
+      internalID: 456481944416780654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_8
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 478
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55fed0d37d9537d30800000000000000
+      internalID: 4427981639612493653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_9
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 484
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d68ee880e2213ded0800000000000000
+      internalID: -2390546988282222483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_10
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 420
+        width: 48
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eef14f2b0f15a4a0800000000000000
+      internalID: -6582821147434156313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_11
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 458
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c058b15effdaf4e20800000000000000
+      internalID: 3337077163476878604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_12
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 409
+        width: 46
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e906005f83e14b630800000000000000
+      internalID: 3941808803833471134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_13
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 454
+        width: 45
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bc1b2f886c97690800000000000000
+      internalID: -7603828204348781777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_14
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 446
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c2a353a8e040260800000000000000
+      internalID: 7062786102385060960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_15
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 432
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6db487d0c51b48b0800000000000000
+      internalID: -5167012229483807379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_16
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 410
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050dc3535ddd00690800000000000000
+      internalID: -7637861060229410736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_17
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 322
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3766dad0398e0a1b0800000000000000
+      internalID: -5647258214435297677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_18
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 311
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13bfb6c145118cf40800000000000000
+      internalID: 5748863977290201905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_19
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 267
+        width: 39
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6d42c45be21b570800000000000000
+      internalID: 8480610929516795585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_20
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 308
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665272de26ae51500800000000000000
+      internalID: 366456655307023718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_21
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 288
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c133ff537a4a9fcb0800000000000000
+      internalID: -4829648087305735396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_22
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 290
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f162b37be137a50800000000000000
+      internalID: 6517586858055442206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_23
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 280
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d4f0951f8715eb0800000000000000
+      internalID: -4732868755413054085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_24
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 262
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d8d6376f8f934870800000000000000
+      internalID: 8665945546251753689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_25
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 262
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3c855ffd46fef20800000000000000
+      internalID: 3454090352273179643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_26
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 119
+        width: 133
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec206234bc600dd0800000000000000
+      internalID: -2521896270132400913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_27
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 212
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722ec6ac0d0af0d70800000000000000
+      internalID: 9011598198001426983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_28
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 204
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06289ebf96a84170800000000000000
+      internalID: 8162957529636677130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_29
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 29
+        width: 132
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21792e29194d0c9a0800000000000000
+      internalID: -6214733764071614702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_30
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 188
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee383e5848c8ec410800000000000000
+      internalID: 1499290226770805742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_31
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 182
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ac0cbfa49ea1bd0800000000000000
+      internalID: -2658556121748289019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_32
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 124
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715cfabccbc7edc70800000000000000
+      internalID: 8997766255845819671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_vanished019_33
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 18
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eef4ba78946d1630800000000000000
+      internalID: 3899383458429206248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_vanished019_0: 668749074775611602
+      vfx_vanished019_1: 2603990390510163705
+      vfx_vanished019_10: -6582821147434156313
+      vfx_vanished019_11: 3337077163476878604
+      vfx_vanished019_12: 3941808803833471134
+      vfx_vanished019_13: -7603828204348781777
+      vfx_vanished019_14: 7062786102385060960
+      vfx_vanished019_15: -5167012229483807379
+      vfx_vanished019_16: -7637861060229410736
+      vfx_vanished019_17: -5647258214435297677
+      vfx_vanished019_18: 5748863977290201905
+      vfx_vanished019_19: 8480610929516795585
+      vfx_vanished019_2: 6394617050671232007
+      vfx_vanished019_20: 366456655307023718
+      vfx_vanished019_21: -4829648087305735396
+      vfx_vanished019_22: 6517586858055442206
+      vfx_vanished019_23: -4732868755413054085
+      vfx_vanished019_24: 8665945546251753689
+      vfx_vanished019_25: 3454090352273179643
+      vfx_vanished019_26: -2521896270132400913
+      vfx_vanished019_27: 9011598198001426983
+      vfx_vanished019_28: 8162957529636677130
+      vfx_vanished019_29: -6214733764071614702
+      vfx_vanished019_3: 7403402819839259592
+      vfx_vanished019_30: 1499290226770805742
+      vfx_vanished019_31: -2658556121748289019
+      vfx_vanished019_32: 8997766255845819671
+      vfx_vanished019_33: 3899383458429206248
+      vfx_vanished019_4: 1923006336132664606
+      vfx_vanished019_5: -4888621592084929273
+      vfx_vanished019_6: 142064429740098260
+      vfx_vanished019_7: 456481944416780654
+      vfx_vanished019_8: 4427981639612493653
+      vfx_vanished019_9: -2390546988282222483
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
