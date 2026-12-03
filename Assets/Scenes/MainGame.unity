@@ -663,7 +663,10 @@ PrefabInstance:
     - {fileID: 3652407190861548434, guid: afe5b237560761241a638e8f65681b1b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8858764164844045326, guid: afe5b237560761241a638e8f65681b1b, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 1262298149}
   m_SourcePrefab: {fileID: 100100000, guid: afe5b237560761241a638e8f65681b1b, type: 3}
 --- !u!1 &610469914
 GameObject:
@@ -2169,6 +2172,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1129326480}
   m_CullTransparentMesh: 1
+--- !u!1 &1262298140 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8858764164844045326, guid: afe5b237560761241a638e8f65681b1b, type: 3}
+  m_PrefabInstance: {fileID: 436160632}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1262298149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262298140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f63724a89602a47baf138165c13b31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotControlller
+  botNeftMultiply: 2
+  windupDuration: 0.5
 --- !u!1 &1542788387
 GameObject:
   m_ObjectHideFlags: 0

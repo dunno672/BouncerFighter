@@ -8,7 +8,7 @@ public class Jab : Skill
     public override void Initialize(FighterLogic owner)
     {
         jab = Instantiate(jabPrefab, owner.transform);
-        hitzone = jab.transform.Find("Hitzone").gameObject; hitzone.SetActive(false);
+        hitzone = jab.transform.Find("Hitzone").gameObject; hitzone.SetActive(false); hasHitzone = true;
         hitbox = jab.transform.Find("Hitbox").gameObject; hitbox.SetActive(false);
         visual = jab.transform.Find("Visual").gameObject;
     }

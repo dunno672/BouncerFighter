@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f03e2e59a78d8e4a83fabbdd43d1160, type: 3}
   m_Name: JabPrimary
   m_EditorClassIdentifier: Assembly-CSharp::JabPrimary
-  cooldown: 1
   isAvailable: 1
+  cooldown: 1
+  hasHitzone: 0
   damage: 10
   force: 10
-  impulse: 0.2
+  duration: 0.1
   jabPrefab: {fileID: 7851308850492737049, guid: c9095d58ef6921247a9a95ac27565142, type: 3}

@@ -7,7 +7,7 @@ public class SkillController : MonoBehaviour
     [HideInInspector] public Skill runtimeSecondary;
     public void SetPrimary(Skill skill) => runtimePrimary = Instantiate(skill);
     public void SetSecondary(Skill skill) => runtimeSecondary = Instantiate(skill);
-    void Start()
+    void OnEnable()
     {   
         fighterLogic = GetComponent<FighterLogic>();
         runtimePrimary.Initialize(fighterLogic);

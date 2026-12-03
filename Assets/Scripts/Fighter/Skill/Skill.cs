@@ -1,12 +1,15 @@
 using UnityEngine;
 public abstract class Skill : ScriptableObject
-{
-    public float cooldown;
+{   
+    [Header("Cooldown")]
     [HideInInspector] public bool isAvailable = true; 
+    public float cooldown;
     private float cooldownTimer;
+    [Header("Attack Properties")]
+    [HideInInspector] public bool hasHitzone = false;
     public int damage;
     public float force;
-    public float impulse;
+    public float duration;
     public virtual void Tick(FighterLogic owner, float dt)
     {
         if (isAvailable) return;

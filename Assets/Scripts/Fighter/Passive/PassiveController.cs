@@ -10,6 +10,10 @@ public class PassiveController : MonoBehaviour
     {
         runtimePassive.OnTick(fighterLogic, Time.deltaTime);
     }
+    void OnDisable()
+    {
+        Destroy(runtimePassive);
+    }
     void OnCollisionEnter2D(Collision2D collision)
     {
         runtimePassive.OnHitCollision(fighterLogic, collision);

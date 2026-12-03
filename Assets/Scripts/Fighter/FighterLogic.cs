@@ -22,7 +22,7 @@ public class FighterLogic : MonoBehaviour
     //Other
     private FighterMover fighterMover;
     private Vector3 originalPostion;
-    private Transform target;
+    [HideInInspector] public Transform target;
     void Awake()
     {   
         //Info
@@ -127,6 +127,8 @@ public class FighterLogic : MonoBehaviour
         fighterMover.StopFighterMovement();
         visualAnimator.SetTrigger("Die");
         fighterUI.HideFighterUI();
+        visualSpriteRenderer.flipY = visualSpriteRenderer.flipX;
+        target = null;
         passiveController.enabled = false;
         skillController.enabled = false;
     }

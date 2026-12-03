@@ -27,7 +27,7 @@ public class GhostStep : Skill
     }
     protected override void OnExecute(FighterLogic owner, Vector2 direction)
     {
-        owner.Knockback(direction, force, impulse);
+        owner.Knockback(direction, force, duration);
         isAvailable = false;
     }
 }
