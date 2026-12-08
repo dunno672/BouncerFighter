@@ -6,7 +6,7 @@ public class AudioManager : MonoBehaviour
     ObjectPool<AudioSource> audioPool;
     private void Awake() {
         audioPool = new ObjectPool<AudioSource>(
-            CreateAudioSource, OnTakeFromBool, OnReturnedToPool, OnDestroyPoolObject, true, 3, 6
+            CreateAudioSource, OnTakeFromPool, OnReturnedToPool, OnDestroyPoolObject, true, 3, 6
         );
     }
     AudioSource CreateAudioSource()
@@ -17,7 +17,7 @@ public class AudioManager : MonoBehaviour
         source.playOnAwake = false;
         return source;
     }
-    void OnTakeFromBool(AudioSource audioSource)
+    void OnTakeFromPool(AudioSource audioSource)
     {
         audioSource.gameObject.SetActive(true);
     }

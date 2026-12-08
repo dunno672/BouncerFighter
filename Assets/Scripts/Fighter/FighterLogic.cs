@@ -21,7 +21,7 @@ public class FighterLogic : MonoBehaviour
     private FighterUI fighterUI;
     //Other
     private FighterMover fighterMover;
-    private Vector3 originalPostion;
+    private Vector3 originalPosition;
     [HideInInspector] public Transform target;
     void Awake()
     {   
@@ -50,7 +50,7 @@ public class FighterLogic : MonoBehaviour
     {   
         currentHealth = fighterInfo.maxHealth;
         OnHealthChanged();
-        originalPostion = transform.position;
+        originalPosition = transform.position;
     }
     void Start()
     {   
@@ -118,7 +118,7 @@ public class FighterLogic : MonoBehaviour
     }
     public void Reset()
     {   
-        transform.position = originalPostion;
+        transform.position = originalPosition;
         currentHealth = fighterInfo.maxHealth;
     }
     private void FighterDied()
@@ -131,7 +131,7 @@ public class FighterLogic : MonoBehaviour
         fighterUI.HideFighterUI();
         visualSpriteRenderer.flipY = visualSpriteRenderer.flipX;
         target = null;
-        TryGetComponent<BotControlller>(out BotControlller botController);
+        TryGetComponent<BotController>(out BotController botController);
         if (botController != null) botController.enabled = false;
         TryGetComponent<PlayerController>(out PlayerController playerController);
         if (playerController != null) playerController.enabled = false;

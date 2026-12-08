@@ -21,6 +21,7 @@ public class FighterMover : MonoBehaviour
     }
     void FixedUpdate()
     {   
+        if (rb.bodyType == RigidbodyType2D.Static) return;
         if (!isKnockbacked) {
             direction = rb.linearVelocity.normalized;
         }

@@ -32,7 +32,7 @@ public class Jab : Skill
     protected override void OnExecute(FighterLogic owner, Vector2 direction)
     {
         owner.StartCoroutine(HitboxRoutine(hitbox));
-        visual?.GetComponent<Animator>().SetTrigger("triggerJabing");
+        visual?.GetComponent<Animator>().SetTrigger("triggerJabbing");
         isAvailable = false;
     }
     IEnumerator HitboxRoutine(GameObject jab)

@@ -25,6 +25,6 @@ public class SkillControllerUI : MonoBehaviour
     {
         transform.DOKill();
         transform.localScale = originalScale;
-        transform.DOPunchScale(new Vector3(0.25f, 0.25f, 0f), 0.25f, 1, 0.7f).SetEase(Ease.InOutElastic);;
+        transform.DOPunchScale(new Vector3(0.25f, 0.25f, 0f), 0.25f, 1, 0.7f).SetEase(Ease.InOutElastic);
     }
 }

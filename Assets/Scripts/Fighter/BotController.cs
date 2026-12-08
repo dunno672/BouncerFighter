@@ -1,9 +1,11 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class BotControlller : MonoBehaviour
+public class BotController : MonoBehaviour
 {   
-    [SerializeField] int botNeftMultiply;
+    [FormerlySerializedAs("botNeftMultiply")]
+    [SerializeField] int botNerfMultiplier;
     [SerializeField] float windupDuration;
     private FighterLogic fighterLogic;
     private SkillController skillController;
@@ -17,8 +19,8 @@ public class BotControlller : MonoBehaviour
     }
     void Start()
     {   
-        skillController.runtimePrimary.cooldown *= botNeftMultiply;
-        skillController.runtimeSecondary.cooldown *= botNeftMultiply;
+        skillController.runtimePrimary.cooldown *= botNerfMultiplier;
+        skillController.runtimeSecondary.cooldown *= botNerfMultiplier;
         IHitzone[] found = GetComponentsInChildren<IHitzone>(true);
         int i = 0;
         if (skillController.runtimePrimary.hasHitzone && i < found.Length) {

@@ -17,5 +17,5 @@ MonoBehaviour:
   hasHitzone: 0
   damage: 0
   force: 10
-  duration: 0.8
+  duration: 0.5
   arrowPrefab: {fileID: 1649570220634830365, guid: a209a589c3ee4cd46b001d962eb6dfd3, type: 3}

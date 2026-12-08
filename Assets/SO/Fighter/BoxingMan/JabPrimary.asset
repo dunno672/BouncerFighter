@@ -15,7 +15,7 @@ MonoBehaviour:
   isAvailable: 1
   cooldown: 1
   hasHitzone: 0
-  damage: 10
+  damage: 7
   force: 10
   duration: 0.1
   jabPrefab: {fileID: 7851308850492737049, guid: c9095d58ef6921247a9a95ac27565142, type: 3}
