@@ -8,7 +8,7 @@ public class BounceVFX : MonoBehaviour
     void Awake()
     {   
         visual = transform.parent.gameObject;
-        originalScale = transform.localScale;
+        originalScale = visual.transform.localScale;
     }
     public void Play()
     {
