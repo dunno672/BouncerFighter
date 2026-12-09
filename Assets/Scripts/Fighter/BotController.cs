@@ -6,12 +6,11 @@ public class BotController : MonoBehaviour
 {   
     [FormerlySerializedAs("botNeftMultiply")]
     [SerializeField] int botNerfMultiplier;
-    [SerializeField] float windupDuration;
     private FighterLogic fighterLogic;
     private SkillController skillController;
-    private Vector2[] inputs = new Vector2[2];
+    private BotBehaviour primaryBehaviour;
+    private BotBehaviour secondaryBehaviour;
     private IHitzone[] hitzones = new IHitzone[2];
-    private bool isUsingSkill = false;
     void Awake()
     {   
         fighterLogic = GetComponent<FighterLogic>();
@@ -31,35 +30,14 @@ public class BotController : MonoBehaviour
             hitzones[1] = found[i++];
             hitzones[1].SetHitzoneVisual(false);
         }
+        primaryBehaviour = Instantiate(fighterLogic.fighterInfo.primaryBehaviour);
+        secondaryBehaviour = Instantiate(fighterLogic.fighterInfo.secondaryBehaviour);
+        if (primaryBehaviour != null) primaryBehaviour.Initialize(fighterLogic, skillController.runtimePrimary, hitzones[0]);
+        if (secondaryBehaviour != null) secondaryBehaviour.Initialize(fighterLogic, skillController.runtimeSecondary, hitzones[1]);
     }
     void Update()
     {   
-        if (fighterLogic.target != null) inputs[0] = (Vector2)(fighterLogic.target.position - transform.position).normalized;
-        UsingSkill(skillController.runtimePrimary, 0);
-    }
-    private void UsingSkill(Skill skill, int index)
-    {   
-        if (skill.isAvailable && !isUsingSkill)
-        {
-            skill.StartAiming();
-            skill.Aiming(inputs[index]);
-            if (hitzones[index] != null)
-            {   
-                if (hitzones[index].IsInzone) {
-                    StartCoroutine(HitWindupCoroutine(skill, hitzones[index],inputs[index]));
-                }
-            } 
-        }
-    }
-    IEnumerator HitWindupCoroutine(Skill skill, IHitzone hitzone, Vector2 lastDirection)
-    {   
-        hitzone.SetHitzoneVisual(true);
-        skill.Aiming(lastDirection);
-        isUsingSkill = true;
-        yield return new WaitForSecondsRealtime(windupDuration);
-        hitzone.SetHitzoneVisual(false);
-        skill.StopAiming();
-        isUsingSkill = false;
-        skill.Execute(fighterLogic, lastDirection);
+        if (primaryBehaviour != null) primaryBehaviour.OnTick(Time.deltaTime);
+        if (secondaryBehaviour != null) secondaryBehaviour.OnTick(Time.deltaTime);
     }
 }

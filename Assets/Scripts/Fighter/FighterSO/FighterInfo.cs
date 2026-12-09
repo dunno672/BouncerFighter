@@ -10,4 +10,6 @@ public class FighterInfo : ScriptableObject
     public Passive passive;
     public Skill primarySkill;
     public Skill secondarySkill;
+    public BotBehaviour primaryBehaviour;
+    public BotBehaviour secondaryBehaviour;
 }

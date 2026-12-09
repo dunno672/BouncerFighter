@@ -25,7 +25,7 @@ public class UppercutPassive : Passive
         {   
             TriggerPassive(collision.gameObject.GetComponent<FighterLogic>());
             
-            owner.StopAllCoroutines();
+            owner.StopCoroutine("PassiveCoroutine");
             owner.StartCoroutine(PassiveCoroutine(owner));
         }
     }

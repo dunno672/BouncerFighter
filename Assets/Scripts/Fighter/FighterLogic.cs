@@ -5,7 +5,7 @@ public class FighterLogic : MonoBehaviour
     [Header("Events")] 
     [SerializeField] private GameEvent<SoundData> OnSfxChannel;
     [Header("Info")]
-    [SerializeField] private FighterInfo fighterInfo;
+    public FighterInfo fighterInfo;
     [Header("Health")]
     [SerializeField] private int currentHealth;
     private PassiveController passiveController;
@@ -31,12 +31,6 @@ public class FighterLogic : MonoBehaviour
         fighterMover.SetBaseSpeed(fighterInfo.baseSpeed);
         passiveController = GetComponent<PassiveController>();
         skillController = GetComponent<SkillController>();
-            //Passive
-            passiveController.SetFighterLogic(this);
-            passiveController.SetPassive(fighterInfo.passive);
-            //Skill
-            skillController.SetPrimary(fighterInfo.primarySkill);
-            skillController.SetSecondary(fighterInfo.secondarySkill);
         //Visual
         visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
         visualSpriteRenderer.sprite = fighterInfo.fighterSprite;
