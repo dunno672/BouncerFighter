@@ -5,35 +5,58 @@ public class UppercutPassive : Passive
 {   
     [SerializeField] private int damage = 10;
     private Sprite baseSprite;
+    private SpriteRenderer ownerSpriteRenderer;
+    private Coroutine passiveCoroutine;
+
     void Awake()
     {
         passiveName = "Uppercut";
     }
-    protected void TriggerPassive(FighterLogic fighter)
+    public override void Initialize(FighterLogic owner)
     {
-        fighter?.TakeDamage(damage);
+        base.Initialize(owner);
+        ownerSpriteRenderer = owner.GetComponentInChildren<SpriteRenderer>();
+        if (ownerSpriteRenderer != null)
+        {
+            baseSprite = ownerSpriteRenderer.sprite;
+        }
+    }
+    public override void Dispose()
+    {
+        if (passiveCoroutine != null && owner != null)
+        {
+            owner.StopCoroutine(passiveCoroutine);
+            passiveCoroutine = null;
+        }
+        if (ownerSpriteRenderer != null && baseSprite != null)
+        {
+            ownerSpriteRenderer.sprite = baseSprite;
+        }
     }
 
-    public override void OnHitCollision(FighterLogic owner, Collision2D collision)
+    public override void OnHitCollision(Collision2D collision)
     {   
-        if (baseSprite == null)
-        {
-            baseSprite = owner.GetComponentInChildren<SpriteRenderer>().sprite;
-        }
-        if (!isActive) return;
+        if (owner == null) return;
         if (collision.gameObject.CompareTag("Fighter") && collision.transform.position.y > owner.transform.position.y + 0.5f)
         {   
-            TriggerPassive(collision.gameObject.GetComponent<FighterLogic>());
-            
-            owner.StopCoroutine("PassiveCoroutine");
-            owner.StartCoroutine(PassiveCoroutine(owner));
+            ResetPasive();
+            collision.gameObject.GetComponent<FighterLogic>().TakeDamage(damage);
+            passiveCoroutine = owner.StartCoroutine(PassiveCoroutine());
         }
     }
-    IEnumerator PassiveCoroutine(FighterLogic owner)
+    IEnumerator PassiveCoroutine()
     {   
-        SpriteRenderer spriteRenderer = owner.GetComponentInChildren<SpriteRenderer>();
-        spriteRenderer.sprite = passiveSprite;
+        if (ownerSpriteRenderer == null) yield break;
+        ownerSpriteRenderer.sprite = passiveSprite;
         yield return new WaitForSeconds(1/15f);
-        spriteRenderer.sprite = baseSprite;
+        ResetPasive();
+    }
+    private void ResetPasive()
+    {
+        if (ownerSpriteRenderer != null && baseSprite != null) ownerSpriteRenderer.sprite = baseSprite;
+        if (passiveCoroutine != null) {
+            owner.StopCoroutine(passiveCoroutine);
+            passiveCoroutine = null;
+        }
     }
 }

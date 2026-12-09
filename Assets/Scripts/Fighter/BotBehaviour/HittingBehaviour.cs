@@ -3,10 +3,27 @@ using System.Collections;
 [CreateAssetMenu(fileName = "HitingBehaviour", menuName = "FighterSO/Behaviour/Hitting")]
 public class HittingBehaviour : BotBehaviour
 {
+    private Coroutine windupCoroutine;
+
+    public override void Dispose()
+    {
+        if (windupCoroutine != null && owner != null)
+        {
+            owner.StopCoroutine(windupCoroutine);
+            windupCoroutine = null;
+        }
+        if (isAiming)
+        {
+            hitzone?.SetHitzoneVisual(false);
+            runtimeSkill?.StopAiming();
+            isAiming = false;
+        }
+    }
+
     public override void OnTick(float dt)
     {   
-        if (fighterLogic.target == null) return;
-        if (fighterLogic.target != null && runtimeSkill != null) UsingSkill(runtimeSkill, (Vector2)(fighterLogic.target.position - fighterLogic.transform.position).normalized);
+        if (owner == null || owner.target == null || runtimeSkill == null) return;
+        UsingSkill(runtimeSkill, (Vector2)(owner.target.position - owner.transform.position).normalized);
     }   
     private void UsingSkill(Skill skill, Vector2 direction)
     {   
@@ -16,7 +33,7 @@ public class HittingBehaviour : BotBehaviour
         if (hitzone != null)
         {   
             if (hitzone.IsInzone) {
-                fighterLogic.StartCoroutine(HitWindupCoroutine(skill, hitzone, direction));
+                windupCoroutine = owner.StartCoroutine(HitWindupCoroutine(skill, hitzone, direction));
             }
         } 
     }
@@ -30,6 +47,7 @@ public class HittingBehaviour : BotBehaviour
         hitzone.SetHitzoneVisual(false);
         skill.StopAiming();
         isAiming = false;
-        skill.Execute(fighterLogic, lastDirection);
+        windupCoroutine = null;
+        skill.Execute(lastDirection);
     }
 }

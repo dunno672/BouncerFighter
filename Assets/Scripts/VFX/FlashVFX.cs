@@ -4,10 +4,12 @@ using DG.Tweening;
 public class FlashVFX : MonoBehaviour
 {
     [SerializeField] float startAlpha = 0.9f;
+    GameObject flashOverlay;
     SpriteRenderer flashSpriteRenderer;
     void Awake()
-    {
-        flashSpriteRenderer = GetComponent<SpriteRenderer>();
+    {   
+        flashOverlay = transform.Find("FlashOverlay").gameObject;
+        flashSpriteRenderer = flashOverlay.GetComponent<SpriteRenderer>();
     }
     void OnDisable()
     {

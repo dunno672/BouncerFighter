@@ -4,16 +4,16 @@ using UnityEngine;
 public class FighterVFX : MonoBehaviour
 {
     [SerializeField] float impactDuration = 0.12f;
-    private PunchVFX punchVFX;
+    private BounceVFX bounceVFX;
     private FlashVFX flashVFX;
     void Awake()
     {   
-        punchVFX = GetComponentInParent<PunchVFX>();
-        flashVFX = GetComponentInChildren<FlashVFX>();
+        bounceVFX = GetComponent<BounceVFX>();
+        flashVFX = GetComponent<FlashVFX>();
     }
-    public void PlayPunchVFX()
+    public void PlayBounceVFX()
     {
-        punchVFX.Play();
+        bounceVFX.Play();
     }
     public void PlayFlashVFX()
     {

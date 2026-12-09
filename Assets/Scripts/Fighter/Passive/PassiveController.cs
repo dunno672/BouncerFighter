@@ -10,19 +10,27 @@ public class PassiveController : MonoBehaviour
     }
     void Start()
     {
-        runtimePassive = Instantiate(fighterLogic.fighterInfo.passive);
+        if (fighterLogic.fighterInfo.passive != null)
+        {
+            runtimePassive = Instantiate(fighterLogic.fighterInfo.passive);
+            runtimePassive.Initialize(fighterLogic);
+        }
     }
     void Update()
     {
-        runtimePassive.OnTick(fighterLogic, Time.deltaTime);
+        if (runtimePassive != null) runtimePassive.OnTick(Time.deltaTime);
     }
-    void OnDisable()
+    void OnDestroy()
     {
-        Destroy(runtimePassive);
+        if (runtimePassive != null)
+        {
+            runtimePassive.Dispose();
+            Destroy(runtimePassive);
+        }
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        runtimePassive.OnHitCollision(fighterLogic, collision);
+        if (runtimePassive != null) runtimePassive.OnHitCollision(collision);
     }
 
 }

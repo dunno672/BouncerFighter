@@ -136,6 +136,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2915021738984000122}
   - component: {fileID: 6720475012364142361}
+  - component: {fileID: 6657379597374340747}
+  - component: {fileID: 4309594561865244682}
   m_Layer: 0
   m_Name: VFX
   m_TagString: Untagged
@@ -173,6 +175,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterVFX
   impactDuration: 0.1
+--- !u!114 &6657379597374340747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2974230403401174310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa97b1e17d49e64fb7f0c3ac04a204c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PunchVFX
+  punchVFXDuration: 0.2
+--- !u!114 &4309594561865244682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2974230403401174310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69825378d23f2b741ae85bb43abd792f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashVFX
+  startAlpha: 0.9
 --- !u!1 &5514609579648649365
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,10 +324,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5241916517634691442}
+  - component: {fileID: 7256015040611448026}
   - component: {fileID: 5635013543939572426}
   - component: {fileID: 8361953245602779427}
-  - component: {fileID: 7256015040611448026}
-  - component: {fileID: 7902329327461052216}
   - component: {fileID: 5252115686173492734}
   m_Layer: 0
   m_Name: Visual
@@ -324,6 +351,18 @@ Transform:
   - {fileID: 2915021738984000122}
   m_Father: {fileID: 418877759269896811}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7256015040611448026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6753881857552936957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12f38921b94ef014a95d21a63504112c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SyncSpriteMask
 --- !u!212 &5635013543939572426
 SpriteRenderer:
   serializedVersion: 2
@@ -442,31 +481,6 @@ SpriteMask:
   m_IsCustomRangeActive: 0
   m_SpriteSortPoint: 0
   m_MaskSource: 0
---- !u!114 &7256015040611448026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753881857552936957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12f38921b94ef014a95d21a63504112c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SyncSpriteMask
---- !u!114 &7902329327461052216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6753881857552936957}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fa97b1e17d49e64fb7f0c3ac04a204c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PunchVFX
-  punchVFXDuration: 0.2
 --- !u!95 &5252115686173492734
 Animator:
   serializedVersion: 7
@@ -499,7 +513,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7704288365267737976}
   - component: {fileID: 5076483487714272419}
-  - component: {fileID: 4758945032676155631}
   m_Layer: 0
   m_Name: FlashOverlay
   m_TagString: Untagged
@@ -581,19 +594,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4758945032676155631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6767848944170740226}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69825378d23f2b741ae85bb43abd792f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlashVFX
-  startAlpha: 0.9
 --- !u!1 &6862761257881952852
 GameObject:
   m_ObjectHideFlags: 0

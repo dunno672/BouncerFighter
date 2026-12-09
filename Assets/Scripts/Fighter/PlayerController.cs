@@ -6,13 +6,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameEvent<float> OnPrimarySkillCooldown;
     [SerializeField] private GameEvent<float> OnSecondarySkillCooldown;
     private PlayerControls playerControls;
-    private FighterLogic fighterLogic;
     private SkillController skillController;
     private Vector2[] inputs = new Vector2[2];
     void Awake()
     {   
         playerControls = new PlayerControls();
-        fighterLogic = GetComponent<FighterLogic>();
         skillController = GetComponent<SkillController>();
     }
     void Start()
@@ -22,13 +20,14 @@ public class PlayerController : MonoBehaviour
     }
     private void SetupInputs(Skill skill, InputAction action, int inputsIndex)
     {
+        if (skill == null) return;
         action.started += _ => {
             skill.StartAiming();
         };
         action.canceled += _ =>
         {   
             skill.StopAiming();
-            skill.Execute(fighterLogic, inputs[inputsIndex]);
+            skill.Execute(inputs[inputsIndex]);
             if (inputsIndex == 0)
             {
                 OnPrimarySkillCooldown.Raise(skill.cooldown);

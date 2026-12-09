@@ -6,12 +6,13 @@ public class GhostStep : Skill
     private GameObject arrow;
     public override void Initialize(FighterLogic owner)
     {
+        base.Initialize(owner);
         arrow = Instantiate(arrowPrefab, owner.transform);
         arrow.SetActive(false);
     }
     public override void Dispose()
     {
-        Destroy(arrow);
+        if (arrow != null) Destroy(arrow);
     }
     protected override void OnStartAiming()
     {
@@ -25,9 +26,8 @@ public class GhostStep : Skill
     {
         arrow.SetActive(false);
     }
-    protected override void OnExecute(FighterLogic owner, Vector2 direction)
+    protected override void OnExecute(Vector2 direction)
     {
         owner.Knockback(direction, force, duration);
-        isAvailable = false;
     }
 }

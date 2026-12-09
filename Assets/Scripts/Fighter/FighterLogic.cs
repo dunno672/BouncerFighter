@@ -71,7 +71,7 @@ public class FighterLogic : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         //VFX
-        fighterVFX.PlayPunchVFX();
+        fighterVFX.PlayBounceVFX();
     }
     public void TakeDamage(int damage)
     {
@@ -125,9 +125,14 @@ public class FighterLogic : MonoBehaviour
         fighterUI.HideFighterUI();
         visualSpriteRenderer.flipY = visualSpriteRenderer.flipX;
         target = null;
+        //Destroy controllers
+        TryGetComponent<PassiveController>(out PassiveController passiveController);
+        if (passiveController != null) Destroy(passiveController);
+        TryGetComponent<SkillController>(out SkillController skillController);
+        if (skillController != null) Destroy(skillController);
         TryGetComponent<BotController>(out BotController botController);
-        if (botController != null) botController.enabled = false;
+        if (botController != null) Destroy(botController);
         TryGetComponent<PlayerController>(out PlayerController playerController);
-        if (playerController != null) playerController.enabled = false;
+        if (playerController != null) Destroy(playerController);
     }
 }

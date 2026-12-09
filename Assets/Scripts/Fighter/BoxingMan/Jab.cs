@@ -7,6 +7,7 @@ public class Jab : Skill
     private GameObject jab, hitzone, hitbox, visual;
     public override void Initialize(FighterLogic owner)
     {
+        base.Initialize(owner);
         jab = Instantiate(jabPrefab, owner.transform);
         hitzone = jab.transform.Find("Hitzone").gameObject; hitzone.SetActive(false); hasHitzone = true;
         hitbox = jab.transform.Find("Hitbox").gameObject; hitbox.SetActive(false);
@@ -14,7 +15,7 @@ public class Jab : Skill
     }
     public override void Dispose()
     {
-        Destroy(jab);
+        if (jab != null) Destroy(jab);
     }
     protected override void OnStartAiming()
     {
@@ -29,11 +30,10 @@ public class Jab : Skill
     {
         if (hitzone != null) hitzone.SetActive(false);
     }
-    protected override void OnExecute(FighterLogic owner, Vector2 direction)
+    protected override void OnExecute(Vector2 direction)
     {
         owner.StartCoroutine(HitboxRoutine(hitbox));
         visual?.GetComponent<Animator>().SetTrigger("triggerJabbing");
-        isAvailable = false;
     }
     IEnumerator HitboxRoutine(GameObject jab)
     {
