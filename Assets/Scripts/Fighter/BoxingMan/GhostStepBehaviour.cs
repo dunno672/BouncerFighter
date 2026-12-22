@@ -28,19 +28,20 @@ public class GhostStepBehaviour : BotBehaviour
         if (owner.transform.position.y < owner.target.position.y)
         {
             Vector2 direction = ((Vector2)(owner.target.position - owner.transform.position)).normalized;
-            windupCoroutine = owner.StartCoroutine(GhostStepWindupCoroutine(runtimeSkill, direction));
+            owner.aimPoint.right = direction;
+            windupCoroutine = owner.StartCoroutine(GhostStepWindupCoroutine(runtimeSkill));
         }
     }
 
-    private IEnumerator GhostStepWindupCoroutine(Skill skill, Vector2 lastDirection)
+    private IEnumerator GhostStepWindupCoroutine(Skill skill)
     {
         isAiming = true;
         skill.StartAiming();
-        skill.Aiming(lastDirection);
+        skill.Aiming();
         yield return new WaitForSecondsRealtime(windupDuration);
         skill.StopAiming();
         isAiming = false;
         windupCoroutine = null;
-        skill.Execute(lastDirection);
+        skill.Execute();
     }
 }

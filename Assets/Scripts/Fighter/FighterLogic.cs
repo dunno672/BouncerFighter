@@ -23,6 +23,7 @@ public class FighterLogic : MonoBehaviour
     private FighterMover fighterMover;
     private Vector3 originalPosition;
     [HideInInspector] public Transform target;
+    [HideInInspector] public Transform aimPoint;
     void Awake()
     {   
         //Info
@@ -39,6 +40,10 @@ public class FighterLogic : MonoBehaviour
         fighterVFX = GetComponentInChildren<FighterVFX>();
         //UI
         fighterUI = GetComponentInChildren<FighterUI>();
+        //Other
+        aimPoint = new GameObject("AimPoint").transform;
+        aimPoint.SetParent(transform);
+        aimPoint.localPosition = Vector3.zero;
     }
     void OnEnable()
     {   
@@ -95,9 +100,9 @@ public class FighterLogic : MonoBehaviour
         Debug.Log(gameObject.name + $" healed {amount} health!");
         OnHealthChanged();
     }
-    public void Knockback(Vector2 direction, float force, float impulse)
+    public void Knockback(Vector2 direction, float distance, float duration)
     {
-        fighterMover.Knockback(direction, force, impulse);
+        fighterMover.Knockback(direction, distance, duration);
     }
     void FacingVisualToTarget()
     {   

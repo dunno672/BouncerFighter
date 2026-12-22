@@ -9,7 +9,7 @@ public class PunchAttack : MonoBehaviour
         {
             FighterLogic fighterLogic = collision.gameObject.GetComponent<FighterLogic>();
             fighterLogic.TakeDamage(skill.damage);
-            fighterLogic.Knockback(transform.right, skill.force, skill.duration);
+            fighterLogic.Knockback(transform.right, skill.distance, skill.duration);
         }
     }
 }

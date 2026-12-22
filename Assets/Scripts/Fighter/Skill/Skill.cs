@@ -8,7 +8,7 @@ public abstract class Skill : ScriptableObject
     [Header("Attack Properties")]
     [HideInInspector] public bool hasHitzone = false;
     public int damage;
-    public float force;
+    public float distance;
     public float duration;
     protected FighterLogic owner;
     public virtual void OnTick(float dt)
@@ -26,12 +26,18 @@ public abstract class Skill : ScriptableObject
     }
     public virtual void Dispose() {}
     public void StartAiming() {if (!isAvailable) return; OnStartAiming();}
-    public void Aiming(Vector2 direction) {if (!isAvailable) return; OnAiming(direction);}
-    public void StopAiming() {if (!isAvailable) return; OnStopAiming();}
-    public void Execute(Vector2 direction)
+    public void Aiming() 
     {
         if (!isAvailable) return;
-        OnExecute(direction);
+        Vector2 direction = owner.aimPoint.right;
+        OnAiming(direction);
+    }
+    public void StopAiming() {if (!isAvailable) return; OnStopAiming();}
+    public void Execute()
+    {   
+        Vector2 direction = owner.aimPoint.right;
+        if (!isAvailable) return;
+        OnExecute(direction.normalized);
         cooldownTimer = cooldown;
         isAvailable = false;
     }

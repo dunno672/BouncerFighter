@@ -111,6 +111,36 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""AimPrimary"",
+                    ""type"": ""Button"",
+                    ""id"": ""964bd6f5-0c52-4202-a63a-b9cda6247feb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""AimSecondary"",
+                    ""type"": ""Button"",
+                    ""id"": ""399380d5-73d1-446b-b1da-031d8353b221"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Execute"",
+                    ""type"": ""Button"",
+                    ""id"": ""21f44999-6d6d-4144-b824-98643b5d547c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -289,6 +319,50 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""UseSecondary"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e4fc9e0f-675f-4c1d-943f-4ce72e9dd1b9"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AimPrimary"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f4f78db2-5a77-499f-a629-a633fd0fee00"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AimSecondary"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""61b5674e-4cf6-4210-af1d-72c14964fd1e"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Execute"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""33532fac-9a08-48c6-9b90-2e39ee410455"",
+                    ""path"": ""<Pointer>/press"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Execute"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -299,6 +373,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_UsePrimary = m_Player.FindAction("UsePrimary", throwIfNotFound: true);
         m_Player_UseSecondary = m_Player.FindAction("UseSecondary", throwIfNotFound: true);
+        m_Player_AimPrimary = m_Player.FindAction("AimPrimary", throwIfNotFound: true);
+        m_Player_AimSecondary = m_Player.FindAction("AimSecondary", throwIfNotFound: true);
+        m_Player_Execute = m_Player.FindAction("Execute", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -381,6 +458,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
     private readonly InputAction m_Player_UsePrimary;
     private readonly InputAction m_Player_UseSecondary;
+    private readonly InputAction m_Player_AimPrimary;
+    private readonly InputAction m_Player_AimSecondary;
+    private readonly InputAction m_Player_Execute;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -400,6 +480,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/UseSecondary".
         /// </summary>
         public InputAction @UseSecondary => m_Wrapper.m_Player_UseSecondary;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/AimPrimary".
+        /// </summary>
+        public InputAction @AimPrimary => m_Wrapper.m_Player_AimPrimary;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/AimSecondary".
+        /// </summary>
+        public InputAction @AimSecondary => m_Wrapper.m_Player_AimSecondary;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Execute".
+        /// </summary>
+        public InputAction @Execute => m_Wrapper.m_Player_Execute;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -432,6 +524,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @UseSecondary.started += instance.OnUseSecondary;
             @UseSecondary.performed += instance.OnUseSecondary;
             @UseSecondary.canceled += instance.OnUseSecondary;
+            @AimPrimary.started += instance.OnAimPrimary;
+            @AimPrimary.performed += instance.OnAimPrimary;
+            @AimPrimary.canceled += instance.OnAimPrimary;
+            @AimSecondary.started += instance.OnAimSecondary;
+            @AimSecondary.performed += instance.OnAimSecondary;
+            @AimSecondary.canceled += instance.OnAimSecondary;
+            @Execute.started += instance.OnExecute;
+            @Execute.performed += instance.OnExecute;
+            @Execute.canceled += instance.OnExecute;
         }
 
         /// <summary>
@@ -449,6 +550,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @UseSecondary.started -= instance.OnUseSecondary;
             @UseSecondary.performed -= instance.OnUseSecondary;
             @UseSecondary.canceled -= instance.OnUseSecondary;
+            @AimPrimary.started -= instance.OnAimPrimary;
+            @AimPrimary.performed -= instance.OnAimPrimary;
+            @AimPrimary.canceled -= instance.OnAimPrimary;
+            @AimSecondary.started -= instance.OnAimSecondary;
+            @AimSecondary.performed -= instance.OnAimSecondary;
+            @AimSecondary.canceled -= instance.OnAimSecondary;
+            @Execute.started -= instance.OnExecute;
+            @Execute.performed -= instance.OnExecute;
+            @Execute.canceled -= instance.OnExecute;
         }
 
         /// <summary>
@@ -503,5 +613,26 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnUseSecondary(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AimPrimary" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAimPrimary(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AimSecondary" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAimSecondary(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Execute" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnExecute(InputAction.CallbackContext context);
     }
 }

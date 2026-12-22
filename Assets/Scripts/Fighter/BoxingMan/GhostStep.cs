@@ -28,6 +28,6 @@ public class GhostStep : Skill
     }
     protected override void OnExecute(Vector2 direction)
     {
-        owner.Knockback(direction, force, duration);
+        owner.Knockback(direction, distance, duration);
     }
 }

@@ -23,31 +23,32 @@ public class HittingBehaviour : BotBehaviour
     public override void OnTick(float dt)
     {   
         if (owner == null || owner.target == null || runtimeSkill == null) return;
-        UsingSkill(runtimeSkill, (Vector2)(owner.target.position - owner.transform.position).normalized);
+        owner.aimPoint.right = (owner.target.position - owner.transform.position).normalized;
+        UsingSkill(runtimeSkill);
     }   
-    private void UsingSkill(Skill skill, Vector2 direction)
+    private void UsingSkill(Skill skill)
     {   
         if (!skill.isAvailable || isAiming) return;
         skill.StartAiming();
-        skill.Aiming(direction);
+        skill.Aiming();
         if (hitzone != null)
         {   
             if (hitzone.IsInzone) {
-                windupCoroutine = owner.StartCoroutine(HitWindupCoroutine(skill, hitzone, direction));
+                windupCoroutine = owner.StartCoroutine(HitWindupCoroutine(skill, hitzone));
             }
         } 
     }
     
-    IEnumerator HitWindupCoroutine(Skill skill, IHitzone hitzone, Vector2 lastDirection)
+    IEnumerator HitWindupCoroutine(Skill skill, IHitzone hitzone)
     {   
         hitzone.SetHitzoneVisual(true);
-        skill.Aiming(lastDirection);
+        skill.Aiming();
         isAiming = true;
         yield return new WaitForSecondsRealtime(windupDuration);
         hitzone.SetHitzoneVisual(false);
         skill.StopAiming();
         isAiming = false;
         windupCoroutine = null;
-        skill.Execute(lastDirection);
+        skill.Execute();
     }
 }
