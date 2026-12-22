@@ -29,12 +29,16 @@ public class FighterMover : MonoBehaviour
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        knockbackTween?.Kill(true);
+        if (collision.gameObject.CompareTag("Fighter"))
+        {
+            knockbackTween?.Kill(true);
+        }
     }
     public void Knockback(Vector2 direction, float distance, float duration)
-    {
+    {   
+        knockbackTween?.Kill(true);
         isKnockbacked = true;
-        speed = (distance * 2) / duration;
+        speed = distance * 2 / duration;
         this.direction = direction;
         knockbackTween = DOTween.To(() => speed, x => speed = x, 0f, duration).SetEase(Ease.Linear).OnComplete(() => {
             speed = baseSpeed;

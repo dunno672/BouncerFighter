@@ -27,11 +27,16 @@ public class PlayerController : MonoBehaviour
     {
         if (skill == null) return;
         action.started += _ => {
+            if (isAiming) return;
             skill.StartAiming();
+            isAiming = true;
         };
         action.canceled += _ =>
         {   
+            if (!isAiming) return;
+            isAiming = false;
             skill.StopAiming();
+            if (inputs[inputsIndex].magnitude < 0.2f) return;
             skill.Execute();
             if (inputsIndex == 0)
             {
@@ -51,15 +56,21 @@ public class PlayerController : MonoBehaviour
     private void SetupKeyboardnMouseInputs(PlayerControls.PlayerActions playerActions)
     {   
         playerActions.AimPrimary.started += _ => {
+            if (!skillController.runtimePrimary.isAvailable) return;
             SwitchSkill(skillController.runtimePrimary);
-            isAiming = true;
+            isAiming = !isAiming;
+            if (isAiming) currentSkill.StartAiming();
+            else currentSkill.StopAiming();
         };
         playerActions.AimSecondary.started += _ => {
+            if (!skillController.runtimeSecondary.isAvailable) return;
             SwitchSkill(skillController.runtimeSecondary);
-            isAiming = true;
+            isAiming = !isAiming;
+            if (isAiming) currentSkill.StartAiming();
+            else currentSkill.StopAiming();
         };
         playerActions.Execute.performed += _ => {
-            if (currentSkill == null) return;
+            if (currentSkill == null || !isAiming) return;
             isAiming = false;
             currentSkill.StopAiming();
             currentSkill.Execute();
@@ -75,8 +86,11 @@ public class PlayerController : MonoBehaviour
     }
     private void SwitchSkill(Skill skill)
     {
-        if (currentSkill != skill) currentSkill = skill;
-        currentSkill.StartAiming();
+        if (currentSkill != skill) {
+            currentSkill?.StopAiming();
+            currentSkill = skill;
+            isAiming = false;
+        }
     }
     private void Update()
     {
