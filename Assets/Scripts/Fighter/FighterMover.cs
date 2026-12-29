@@ -29,13 +29,11 @@ public class FighterMover : MonoBehaviour
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Fighter"))
-        {
-            knockbackTween?.Kill(true);
-        }
+        direction = rb.linearVelocity.normalized;
     }
     public void Knockback(KnockbackData knockback)
-    {
+    {   
+        if (knockback.direction == Vector2.zero || knockback.distance <= 0 || knockback.duration <= 0) return;
         knockbackTween?.Kill(true);
         isKnockbacked = true;
         speed = knockback.distance * 2 / knockback.duration;

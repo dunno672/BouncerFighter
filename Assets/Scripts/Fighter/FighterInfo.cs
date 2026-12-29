@@ -7,7 +7,7 @@ public class FighterInfo : ScriptableObject
     public Sprite fighterSprite;
     public int maxHealth;
     public float baseSpeed;
-    public Passive passive;
+    public PassiveInfo passiveInfo;
     public Skill primarySkill;
     public Skill secondarySkill;
     public BotBehaviour primaryBehaviour;

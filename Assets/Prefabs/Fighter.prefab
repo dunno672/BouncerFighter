@@ -970,7 +970,7 @@ GameObject:
   - component: {fileID: 3652407190861548434}
   - component: {fileID: 2778316571729741267}
   - component: {fileID: 7371623220975594755}
-  - component: {fileID: 8622253710863600303}
+  - component: {fileID: 6974689155907580463}
   - component: {fileID: 5587256399121572438}
   - component: {fileID: 150976350739962749}
   - component: {fileID: 4947301107005935966}
@@ -1028,8 +1028,10 @@ MonoBehaviour:
   OnSfxChannel: {fileID: 11400000, guid: 2bb17f4db0333d44cbf2c1242f38c93c, type: 2}
   fighterInfo: {fileID: 11400000, guid: 48044ba67ec775047962da0323df9825, type: 2}
   currentHealth: 0
+  visualSpriteRenderer: {fileID: 0}
   hitSfx: {fileID: 11400000, guid: c417bcdacfe487449b5a5e2957d15719, type: 2}
   target: {fileID: 0}
+  aimPoint: {fileID: 0}
 --- !u!114 &7371623220975594755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1044,7 +1046,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FighterMover
   speed: 0
   initialDirection: {x: 0, y: 0}
---- !u!114 &8622253710863600303
+--- !u!114 &6974689155907580463
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1053,7 +1055,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8858764164844045326}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fb72ec000538f34f9bdfe2f9fbb304d, type: 3}
+  m_Script: {fileID: 11500000, guid: 2afb46c87174743458eba1339ae043bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassiveController
 --- !u!114 &5587256399121572438

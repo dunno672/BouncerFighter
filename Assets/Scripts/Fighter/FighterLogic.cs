@@ -4,21 +4,27 @@ public class FighterLogic : MonoBehaviour
 {   
     [Header("Events")] 
     [SerializeField] private GameEvent<SoundData> OnSfxChannel;
+
     [Header("Info")]
     public FighterInfo fighterInfo;
+
     [Header("Health")]
     [SerializeField] private int currentHealth;
     private PassiveController passiveController;
     private SkillController skillController;
+
     //[Header("Visual")]
-    private SpriteRenderer visualSpriteRenderer;
+    [HideInInspector] public SpriteRenderer visualSpriteRenderer;
     private Animator visualAnimator;
+
     //VFX
     private FighterVFX fighterVFX;
     [Header("SFX")]
     [SerializeField] private SoundData hitSfx;
+
     //UI
     private FighterUI fighterUI;
+
     //Other
     private FighterMover fighterMover;
     private Vector3 originalPosition;
@@ -100,7 +106,7 @@ public class FighterLogic : MonoBehaviour
         Debug.Log(gameObject.name + $" healed {amount} health!");
         OnHealthChanged();
     }
-    public void Knockback(KnockbackData knockback)
+    public void TakeKnockback(KnockbackData knockback)
     {
         fighterMover.Knockback(knockback);
     }
@@ -115,10 +121,9 @@ public class FighterLogic : MonoBehaviour
         Debug.Log($"{gameObject.name} has {healthPercentage*100}% health left");
         fighterUI.UpdateHealthUI(healthPercentage, currentHealth);
     }
-    public void Reset()
-    {   
-        transform.position = originalPosition;
-        currentHealth = fighterInfo.maxHealth;
+    public Vector2 GetCurrentDirection()
+    {
+        return GetComponent<Rigidbody2D>().linearVelocity.normalized;
     }
     private void FighterDied()
     {
