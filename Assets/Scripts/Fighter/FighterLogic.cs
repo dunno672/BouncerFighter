@@ -100,9 +100,9 @@ public class FighterLogic : MonoBehaviour
         Debug.Log(gameObject.name + $" healed {amount} health!");
         OnHealthChanged();
     }
-    public void Knockback(Vector2 direction, float distance, float duration)
+    public void Knockback(KnockbackData knockback)
     {
-        fighterMover.Knockback(direction, distance, duration);
+        fighterMover.Knockback(knockback);
     }
     void FacingVisualToTarget()
     {   

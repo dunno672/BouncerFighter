@@ -34,13 +34,13 @@ public class FighterMover : MonoBehaviour
             knockbackTween?.Kill(true);
         }
     }
-    public void Knockback(Vector2 direction, float distance, float duration)
-    {   
+    public void Knockback(KnockbackData knockback)
+    {
         knockbackTween?.Kill(true);
         isKnockbacked = true;
-        speed = distance * 2 / duration;
-        this.direction = direction;
-        knockbackTween = DOTween.To(() => speed, x => speed = x, 0f, duration).SetEase(Ease.Linear).OnComplete(() => {
+        speed = knockback.distance * 2 / knockback.duration;
+        this.direction = knockback.direction;
+        knockbackTween = DOTween.To(() => speed, x => speed = x, 0f, knockback.duration).SetEase(Ease.Linear).OnComplete(() => {
             speed = baseSpeed;
             isKnockbacked = false;
         });
