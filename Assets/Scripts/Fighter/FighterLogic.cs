@@ -29,7 +29,6 @@ public class FighterLogic : MonoBehaviour
     private FighterMover fighterMover;
     private Vector3 originalPosition;
     [HideInInspector] public Transform target;
-    [HideInInspector] public Transform aimPoint;
     void Awake()
     {   
         //Info
@@ -46,10 +45,6 @@ public class FighterLogic : MonoBehaviour
         fighterVFX = GetComponentInChildren<FighterVFX>();
         //UI
         fighterUI = GetComponentInChildren<FighterUI>();
-        //Other
-        aimPoint = new GameObject("AimPoint").transform;
-        aimPoint.SetParent(transform);
-        aimPoint.localPosition = Vector3.zero;
     }
     void OnEnable()
     {   
@@ -77,13 +72,14 @@ public class FighterLogic : MonoBehaviour
     void Update()
     {
         //Visual
-        FacingVisualToTarget();
+        FacingVisualTo(target);
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
         //VFX
         fighterVFX.PlayBounceVFX();
     }
+    //logic
     public void TakeDamage(int damage)
     {
         currentHealth = Mathf.Max(0, currentHealth - damage);
@@ -110,20 +106,22 @@ public class FighterLogic : MonoBehaviour
     {
         fighterMover.Knockback(knockback);
     }
-    void FacingVisualToTarget()
-    {   
-        if (target == null) return;
-        visualSpriteRenderer.flipX = transform.position.x < target.position.x;
+    public Vector2 GetCurrentDirection()
+    {
+        return GetComponent<Rigidbody2D>().linearVelocity.normalized;
     }
-    void OnHealthChanged()
+    //Visual
+    public bool FacingVisualTo(Transform target)
+    {   
+        if (target == null) return false;
+        return visualSpriteRenderer.flipX = transform.position.x < target.position.x;
+    }
+    //UI
+    public void OnHealthChanged()
     {
         float healthPercentage = (float)currentHealth / fighterInfo.maxHealth;
         Debug.Log($"{gameObject.name} has {healthPercentage*100}% health left");
         fighterUI.UpdateHealthUI(healthPercentage, currentHealth);
-    }
-    public Vector2 GetCurrentDirection()
-    {
-        return GetComponent<Rigidbody2D>().linearVelocity.normalized;
     }
     private void FighterDied()
     {

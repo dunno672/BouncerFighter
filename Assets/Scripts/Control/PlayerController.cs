@@ -2,111 +2,32 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {   
-          
-    [SerializeField] private GameEvent<float> OnPrimarySkillCooldown;
-    [SerializeField] private GameEvent<float> OnSecondarySkillCooldown;
+    [SerializeField] private GameEvent<float>[] OnUISkillCooldown;
     private PlayerControls playerControls;
-    private FighterLogic fighterLogic;
     private SkillController skillController;
-    private Vector2[] inputs = new Vector2[2];
-    private Skill currentSkill;
-    private bool isAiming = false;
+    private Transform aimPivot;
+    private Transform aimPoint;
+    private int currentSkillIndex;
+    //input type
+    private enum InputType
+    {
+        Joystick,
+        KeyboardMouse
+    }
+    InputType currentInputType;
     void Awake()
     {   
         playerControls = new PlayerControls();
-        fighterLogic = GetComponent<FighterLogic>();
         skillController = GetComponent<SkillController>();
-    }
-    void Start()
-    {
-        SetupGamepadInputs(skillController.runtimePrimary, playerControls.Player.UsePrimary, 0);
-        SetupGamepadInputs(skillController.runtimeSecondary, playerControls.Player.UseSecondary, 1);
-        SetupKeyboardnMouseInputs(playerControls.Player);
-    }
-    private void SetupGamepadInputs(Skill skill, InputAction action, int inputsIndex)
-    {
-        if (skill == null) return;
-        action.started += _ => {
-            if (isAiming) return;
-            skill.StartAiming();
-            isAiming = true;
-        };
-        action.canceled += _ =>
-        {   
-            if (!isAiming) return;
-            isAiming = false;
-            skill.StopAiming();
-            if (inputs[inputsIndex].magnitude < 0.2f) return;
-            skill.Execute();
-            if (inputsIndex == 0)
-            {
-                OnPrimarySkillCooldown.Raise(skill.cooldown);
-            }
-            else
-            {
-                OnSecondarySkillCooldown.Raise(skill.cooldown);
-            }
-        };
-        action.performed += context => {
-            inputs[inputsIndex] = context.ReadValue<Vector2>();
-            ChangingAimPoint(inputs[inputsIndex]);
-            skill.Aiming();
-        };
-    }
-    private void SetupKeyboardnMouseInputs(PlayerControls.PlayerActions playerActions)
-    {   
-        playerActions.AimPrimary.started += _ => {
-            if (!skillController.runtimePrimary.isAvailable) return;
-            SwitchSkill(skillController.runtimePrimary);
-            isAiming = !isAiming;
-            if (isAiming) currentSkill.StartAiming();
-            else currentSkill.StopAiming();
-        };
-        playerActions.AimSecondary.started += _ => {
-            if (!skillController.runtimeSecondary.isAvailable) return;
-            SwitchSkill(skillController.runtimeSecondary);
-            isAiming = !isAiming;
-            if (isAiming) currentSkill.StartAiming();
-            else currentSkill.StopAiming();
-        };
-        playerActions.Execute.performed += _ => {
-            if (currentSkill == null || !isAiming) return;
-            isAiming = false;
-            currentSkill.StopAiming();
-            currentSkill.Execute();
-            if (currentSkill == skillController.runtimePrimary)
-            {
-                OnPrimarySkillCooldown.Raise(currentSkill.cooldown);
-            }
-            else
-            {
-                OnSecondarySkillCooldown.Raise(currentSkill.cooldown);
-            }
-        };
-    }
-    private void SwitchSkill(Skill skill)
-    {
-        if (currentSkill != skill) {
-            currentSkill?.StopAiming();
-            currentSkill = skill;
-            isAiming = false;
-        }
-    }
-    private void Update()
-    {
-        if (isAiming && currentSkill != null)
-        {
-            Vector2 screenPos = Mouse.current.position.ReadValue();
-            Vector2 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
-            Vector2 direction = (worldPos - (Vector2)fighterLogic.transform.position).normalized;
-            fighterLogic.aimPoint.right = direction;
-            currentSkill.Aiming();
-        }
-    }
-    void ChangingAimPoint(Vector2 input)
-    {
-        if (input == Vector2.zero) return;
-        fighterLogic.aimPoint.right = input.normalized;
+        currentSkillIndex = -1;
+        //aimpivot
+        aimPivot = new GameObject("AimPivot").transform;
+        aimPivot.SetParent(transform);
+        aimPivot.localPosition = Vector3.zero;
+        //aimpoint
+        aimPoint = new GameObject("AimPoint").transform;
+        aimPoint.SetParent(aimPivot);
+        aimPoint.localPosition = Vector3.right * 3.0f;
     }
     void OnEnable()
     {
@@ -115,5 +36,88 @@ public class PlayerController : MonoBehaviour
     void OnDisable()
     {
         playerControls.Disable();
+    }
+    void Start()
+    {
+        SetupGamepadInputs(playerControls.Player.UsePrimary, 0);
+        SetupGamepadInputs(playerControls.Player.UseSecondary, 1);
+        SetupKeyboardnMouseInputs(playerControls.Player);
+    }
+    private void SetupGamepadInputs(InputAction action, int inputsIndex)
+    {
+        action.performed += context =>
+        {   
+            currentInputType = InputType.Joystick;
+            Vector2 input = context.ReadValue<Vector2>();
+            aimPoint.localPosition = Vector3.right * 3.0f;
+            aimPivot.right = input.normalized;
+            if (input.magnitude > 0.2f)
+            {   
+                ChangeSkill(inputsIndex);
+            } else if (currentSkillIndex != -1)
+            {   
+                ChangeSkill(-1);
+            }
+        };
+        action.canceled += _ =>
+        {
+            if (currentSkillIndex == -1 || currentInputType != InputType.Joystick) return;
+            ExecuteSkill();
+        };
+            
+    }
+    private void SetupKeyboardnMouseInputs(PlayerControls.PlayerActions playerActions)
+    {   
+        playerActions.AimPrimary.started += _ => {
+            currentInputType = InputType.KeyboardMouse;
+            ChangeSkill(0);
+        };
+        playerActions.AimSecondary.started += _ => {
+            currentInputType = InputType.KeyboardMouse;
+            ChangeSkill(1);
+        };
+        playerActions.Execute.performed += _ => {
+            if (currentSkillIndex == -1 || currentInputType != InputType.KeyboardMouse) return;
+            ExecuteSkill();
+        };
+    }
+    private void ExecuteSkill()
+    {
+        if (!skillController.ExecuteSkill(currentSkillIndex, aimPoint)) return;
+        OnUISkillCooldown[currentSkillIndex].Raise(skillController.skillInfo[currentSkillIndex].cooldown);
+        ChangeSkill(-1);
+    }
+    private void ChangeSkill(int index)
+    {   
+        if (index == -1)
+        {
+            skillController.CancelAimSkill(currentSkillIndex);
+            currentSkillIndex = -1;
+        }
+        else if (currentSkillIndex == -1)
+        {
+            currentSkillIndex = index;
+            skillController.AimSkill(currentSkillIndex, aimPoint);
+        }
+        else if (currentSkillIndex == index && currentInputType == InputType.KeyboardMouse)
+        {
+            skillController.CancelAimSkill(currentSkillIndex);
+            currentSkillIndex = -1;
+        }
+        else
+        {
+            skillController.CancelAimSkill(currentSkillIndex);
+            currentSkillIndex = index;
+            skillController.AimSkill(currentSkillIndex, aimPoint);
+        }
+    }
+    private void Update()
+    {
+        if (currentSkillIndex != -1 && currentInputType == InputType.KeyboardMouse)
+        {
+            Vector2 screenPos = Mouse.current.position.ReadValue();
+            aimPoint.position = (Vector2)Camera.main.ScreenToWorldPoint(screenPos); 
+            skillController.AimSkill(currentSkillIndex, aimPoint);
+        }
     }
 }

@@ -8,8 +8,5 @@ public class FighterInfo : ScriptableObject
     public int maxHealth;
     public float baseSpeed;
     public PassiveInfo passiveInfo;
-    public Skill primarySkill;
-    public Skill secondarySkill;
-    public BotBehaviour primaryBehaviour;
-    public BotBehaviour secondaryBehaviour;
+    public SkillInfo[] skillInfo;
 }

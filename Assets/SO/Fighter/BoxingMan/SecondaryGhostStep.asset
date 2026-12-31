@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e17067b89464f9ab595990966abda91, type: 3}
+  m_Name: SecondaryGhostStep
+  m_EditorClassIdentifier: Assembly-CSharp::GhostStepInfo
+  hitData:
+    damage: 0
+    knockback:
+      direction: {x: 0, y: 0}
+      distance: 2.8
+      duration: 0.6
+  cooldown: 2
+  skillAnimation: {fileID: 0}
+  skillSprite: {fileID: 0}
+  spriteDuration: 0
+  aimingPrefab: {fileID: 1649570220634830365, guid: a209a589c3ee4cd46b001d962eb6dfd3, type: 3}
+  executePrefab: {fileID: 0}
