@@ -2193,7 +2193,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4f63724a89602a47baf138165c13b31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BotController
-  botNerfMultiplier: 3
 --- !u!1 &1542788387
 GameObject:
   m_ObjectHideFlags: 0
@@ -2689,6 +2688,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1932972749 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2184981976942775029, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
+  m_PrefabInstance: {fileID: 2084728829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1932972758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932972749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f63724a89602a47baf138165c13b31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotController
 --- !u!1001 &2084728829
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2699,7 +2715,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2184981976942775029, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
       propertyPath: m_Name
-      value: NewFighter (1)
+      value: KneegasBot
       objectReference: {fileID: 0}
     - target: {fileID: 2200106799588574056, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
       propertyPath: m_Camera
@@ -2745,10 +2761,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7235653250356519723, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
+      propertyPath: m_Color.b
+      value: 0.18586673
+      objectReference: {fileID: 0}
+    - target: {fileID: 7235653250356519723, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
+      propertyPath: m_Color.g
+      value: 0.2128603
+      objectReference: {fileID: 0}
+    - target: {fileID: 7235653250356519723, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
+      propertyPath: m_Color.r
+      value: 0.85660374
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2184981976942775029, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1932972758}
   m_SourcePrefab: {fileID: 100100000, guid: 468c650d22c1df04580db6cd8c7dcfb2, type: 3}
 --- !u!1 &3599696885446236847 stripped
 GameObject:

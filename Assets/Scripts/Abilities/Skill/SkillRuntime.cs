@@ -6,6 +6,7 @@ public abstract class SkillRuntime
     protected SkillInfo info;
     //runtime
     public bool isAvailable;
+    public float runtimeCooldown;
     //visual
     Sprite originalSprite;
     public virtual void Initialize(SkillInfo info, FighterLogic owner)
@@ -13,6 +14,7 @@ public abstract class SkillRuntime
         this.info = info;
         this.owner = owner;
         isAvailable = true;
+        runtimeCooldown = info.cooldown;
         originalSprite = owner.visualSpriteRenderer.sprite;
     }
     public void Aiming(Transform target)
@@ -50,7 +52,7 @@ public abstract class SkillRuntime
     }
     IEnumerator CooldownCoroutine()
     {
-        yield return new WaitForSeconds(info.cooldown);
+        yield return new WaitForSeconds(runtimeCooldown);
         isAvailable = true;
     }
     //for child classed

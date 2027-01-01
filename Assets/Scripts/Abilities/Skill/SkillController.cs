@@ -44,4 +44,15 @@ public class SkillController : MonoBehaviour
         }
         return false;
     }
+    public void MultiplySkillCooldown(int index, float factor)
+    {
+        if (skillRuntime[index] != null)
+        {
+            skillRuntime[index].runtimeCooldown *= factor;
+        }
+    }
+    public bool IsAvailable(int index)
+    {
+        return skillRuntime[index] != null && skillRuntime[index].isAvailable;
+    }
 }

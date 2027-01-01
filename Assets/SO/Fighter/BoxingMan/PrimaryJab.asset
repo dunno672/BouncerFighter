@@ -13,14 +13,16 @@ MonoBehaviour:
   m_Name: PrimaryJab
   m_EditorClassIdentifier: Assembly-CSharp::JabInfo
   hitData:
-    damage: 14
+    damage: 12
     knockback:
       direction: {x: 0, y: 0}
-      distance: 1
-      duration: 0.1
-  cooldown: 1.5
+      distance: 0.8
+      duration: 0.15
+  range: 2.4
+  cooldown: 1.2
   skillAnimation: {fileID: 0}
   skillSprite: {fileID: 0}
   spriteDuration: 0
   aimingPrefab: {fileID: 4829218961310864054, guid: 86cdf3f80fb2a9f4c99e2becdd701df7, type: 3}
   executePrefab: {fileID: 7851308850492737049, guid: c9095d58ef6921247a9a95ac27565142, type: 3}
+  botBehaviourInfo: {fileID: 11400000, guid: e0b7374df229edb419fd4d35771e3b78, type: 2}

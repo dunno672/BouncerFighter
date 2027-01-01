@@ -18,9 +18,11 @@ MonoBehaviour:
       direction: {x: 0, y: 0}
       distance: 2.8
       duration: 0.6
+  range: 3.5
   cooldown: 2
   skillAnimation: {fileID: 0}
   skillSprite: {fileID: 0}
   spriteDuration: 0
   aimingPrefab: {fileID: 1649570220634830365, guid: a209a589c3ee4cd46b001d962eb6dfd3, type: 3}
   executePrefab: {fileID: 0}
+  botBehaviourInfo: {fileID: 11400000, guid: f720f6dac1b9c3c2b9af337dbaaf229f, type: 2}

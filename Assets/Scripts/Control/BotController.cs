@@ -1,65 +1,51 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.Serialization;
 
+[DefaultExecutionOrder(100)]
 public class BotController : MonoBehaviour
 {   
-    [FormerlySerializedAs("botNeftMultiply")]
-    [SerializeField] int botNerfMultiplier;
-    private FighterLogic fighterLogic;
+    private BotBehaviourInfo[] botBehaviourInfo;
+    private BotBehaviourRuntime[] behaviourRuntime;
     private SkillController skillController;
-    // private BotBehaviour runtimePrimaryBehaviour;
-    // private BotBehaviour runtimeSecondaryBehaviour;
-    // private IHitzone[] hitzones = new IHitzone[2];
     void Awake()
-    {   
-        fighterLogic = GetComponent<FighterLogic>();
+    {
         skillController = GetComponent<SkillController>();
+        botBehaviourInfo = new BotBehaviourInfo[skillController.skillInfo.Length];
+        behaviourRuntime = new BotBehaviourRuntime[skillController.skillInfo.Length];
+        
     }
     void Start()
-    {   
-        // if (skillController.runtimePrimary != null) skillController.runtimePrimary.cooldown *= botNerfMultiplier;
-        // if (skillController.runtimeSecondary != null) skillController.runtimeSecondary.cooldown *= botNerfMultiplier;
-        // IHitzone[] found = GetComponentsInChildren<IHitzone>(true);
-        // int i = 0;
-        // if (skillController.runtimePrimary != null && skillController.runtimePrimary.hasHitzone && i < found.Length) {
-        //     hitzones[0] = found[i++];
-        //     hitzones[0].SetHitzoneVisual(false);
-        // }
-        // if (skillController.runtimeSecondary != null && skillController.runtimeSecondary.hasHitzone && i < found.Length) {
-        //     hitzones[1] = found[i++];
-        //     hitzones[1].SetHitzoneVisual(false);
-        // }
-        // SetupBehaviour(out runtimePrimaryBehaviour, fighterLogic.fighterInfo.primaryBehaviour, skillController.runtimePrimary, 0); 
-        // SetupBehaviour(out runtimeSecondaryBehaviour, fighterLogic.fighterInfo.secondaryBehaviour, skillController.runtimeSecondary, 1);
+    {
+        for (int i = 0; i < botBehaviourInfo.Length; i++)
+        {
+            if (skillController.skillInfo[i] != null && skillController.skillInfo[i].botBehaviourInfo != null)
+            {
+                botBehaviourInfo[i] = skillController.skillInfo[i].botBehaviourInfo;
+                behaviourRuntime[i] = botBehaviourInfo[i].CreateBotBehaviourRuntime();
+                behaviourRuntime[i].Initialize(botBehaviourInfo[i], this, skillController, i, GetComponent<FighterLogic>());
+            }
+        }
     }
-    // void SetupBehaviour(out BotBehaviour runtimeBehaviour, BotBehaviour behaviour, Skill skill, int index = 0)
-    // {   
-    //     runtimeBehaviour = null;
-    //     if (behaviour != null)
-    //     {
-    //         runtimeBehaviour = Instantiate(behaviour);
-    //         runtimeBehaviour.Initialize(fighterLogic, skill, hitzones[index]);
-    //     }
-    // } 
-    // void Update()
-    // {   
-    //     if (runtimePrimaryBehaviour != null) runtimePrimaryBehaviour.OnTick(Time.deltaTime);
-    //     if (runtimeSecondaryBehaviour != null) runtimeSecondaryBehaviour.OnTick(Time.deltaTime);
-    // }
-    // void OnCollisionEnter2D(Collision2D collision)
-    // {
-    //     if (runtimePrimaryBehaviour != null) runtimePrimaryBehaviour.OnHitCollision(collision);
-    //     if (runtimeSecondaryBehaviour != null) runtimeSecondaryBehaviour.OnHitCollision(collision);
-    // }
-    // void OnDisable()
-    // {
-    //     if (runtimePrimaryBehaviour != null) runtimePrimaryBehaviour.Dispose();
-    //     if (runtimeSecondaryBehaviour != null) runtimeSecondaryBehaviour.Dispose();
-    // }
-    // void OnDestroy()
-    // {
-    //     if (runtimePrimaryBehaviour != null) Destroy(runtimePrimaryBehaviour);
-    //     if (runtimeSecondaryBehaviour != null) Destroy(runtimeSecondaryBehaviour);
-    // }
+    private void Update()
+    {
+        for (int i = 0; i < behaviourRuntime.Length; i++)
+        {
+            if (behaviourRuntime[i] != null)
+            {
+                behaviourRuntime[i].Aiming();
+            }
+        }
+    }
+    private void FixedUpdate() {
+        for (int i = 0; i < behaviourRuntime.Length; i++)
+        {
+            if (behaviourRuntime[i] != null && behaviourRuntime[i].IsBusy) return;
+        }
+        for (int i = 0; i < behaviourRuntime.Length; i++)
+        {
+            if (behaviourRuntime[i] != null && behaviourRuntime[i].TryExecuteSkill())
+            {
+                return;
+            }
+        }
+    }
 }

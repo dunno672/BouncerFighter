@@ -38,7 +38,7 @@ public class JabRuntime : SkillRuntime
             if (aimingRuntime != null) aimingRuntime.SetActive(true);
         }
         isAiming = true;
-        aimingRuntime.transform.right = target.position - owner.transform.position;
+        ActiveRuntime(aimingRuntime, target);
     }
     protected override void OnCancelAiming()
     {
@@ -48,13 +48,21 @@ public class JabRuntime : SkillRuntime
 
     protected override void OnExecute(Transform target)
     {
-        isAiming = false;
-        if (aimingRuntime != null) aimingRuntime.SetActive(false);
+        OnCancelAiming();
         if (executeRuntime != null)
         {
-            executeRuntime.transform.right = target.position - owner.transform.position;
+            ActiveRuntime(executeRuntime, target);
             executeSpriteRenderer.flipY = !owner.FacingVisualTo(target);
             executeRuntime.GetComponent<IExecuteObject>()?.Execute();
+        }
+    }
+    private void ActiveRuntime(GameObject runtime, Transform target)
+    {
+        if (runtime != null)
+        {
+            Vector2 direction = target.position - owner.transform.position;
+            runtime.transform.right = direction.normalized;
+            runtime.transform.localPosition = direction.normalized * info.range;
         }
     }
 }

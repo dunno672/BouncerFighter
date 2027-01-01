@@ -1,7 +1,8 @@
 using UnityEngine;
 public abstract class SkillInfo : ScriptableObject
-{
+{   
     public HitData hitData;
+    public float range;
     public float cooldown;
     
     [Header("Visual")]
@@ -11,5 +12,7 @@ public abstract class SkillInfo : ScriptableObject
     [Header("Additional")]
     public GameObject aimingPrefab;
     public GameObject executePrefab;
+    [Header("BotBehaviour")]
+    public BotBehaviourInfo botBehaviourInfo;
     public abstract SkillRuntime CreateSkillRuntime();
 }
