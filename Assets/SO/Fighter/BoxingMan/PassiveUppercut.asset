@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aaa5ea5db012ac744b17c9fb62cd7fdc, type: 3}
   m_Name: PassiveUppercut
-  m_EditorClassIdentifier: Assembly-CSharp::UppercutInfo
+  m_EditorClassIdentifier: Assembly-CSharp::PassiveUppercutInfo
   applyToOpponent: 1
   hitData:
     damage: 10

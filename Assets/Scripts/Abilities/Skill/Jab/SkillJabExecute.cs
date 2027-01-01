@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class JabExecute : MonoBehaviour, IExecuteObject
+public class SkillJabExecute : MonoBehaviour, IExecuteObject
 {   
     public SkillInfo skillInfo {get ; set;}
     private Animator animator;

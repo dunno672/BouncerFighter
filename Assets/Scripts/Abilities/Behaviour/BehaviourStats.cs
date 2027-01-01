@@ -1,6 +1,6 @@
 using System;
 [Serializable]
-public struct BotSkillStats
+public struct BehaviourStats
 {   
     public float cooldownMultiplier;
     public float reactTime;

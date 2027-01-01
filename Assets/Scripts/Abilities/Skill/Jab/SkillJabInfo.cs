@@ -1,14 +1,14 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "newJabInfo", menuName = "Fighter/SkillInfo/Jab")]
-public class JabInfo : SkillInfo
+[CreateAssetMenu(fileName = "newSkillJab", menuName = "Fighter/SkillInfo/Jab")]
+public class SkillJabInfo : SkillInfo
 {   
     public override SkillRuntime CreateSkillRuntime()
     {
-        return new JabRuntime();
+        return new SkillJabRuntime();
     }
 }
-public class JabRuntime : SkillRuntime
+public class SkillJabRuntime : SkillRuntime
 {   
     protected GameObject aimingRuntime;
     protected GameObject executeRuntime;

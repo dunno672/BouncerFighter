@@ -1,16 +1,16 @@
 using UnityEngine;
 using System.Collections;
-public abstract class BotBehaviourRuntime
+public abstract class BehaviourRuntime
 {   
     protected int skillIndex;
     protected FighterLogic other;
-    protected BotBehaviourInfo info;
+    protected BehaviourInfo info;
     protected BotController botController;
     protected SkillController skillController;
     protected bool isReacting;
     protected bool isExecuting;
     public bool IsBusy => isReacting || isExecuting;
-    public void Initialize(BotBehaviourInfo info, BotController botController, SkillController skillController, int skillIndex, FighterLogic owner)
+    public void Initialize(BehaviourInfo info, BotController botController, SkillController skillController, int skillIndex, FighterLogic owner)
     {
         this.info = info;
         this.skillController = skillController;

@@ -1,14 +1,14 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "newGhostStepInfo", menuName = "Fighter/SkillInfo/GhostStep")]
-public class GhostStepInfo : SkillInfo
+[CreateAssetMenu(fileName = "newSkillGhostStep", menuName = "Fighter/SkillInfo/GhostStep")]
+public class SkillGhostStepInfo : SkillInfo
 {   
     public override SkillRuntime CreateSkillRuntime()
     {
-        return new GhostStepRuntime();
+        return new SkillGhostStepRuntime();
     }
 }
-public class GhostStepRuntime : SkillRuntime
+public class SkillGhostStepRuntime : SkillRuntime
 {   
     protected GameObject aimingRuntime;
     protected bool isAiming;

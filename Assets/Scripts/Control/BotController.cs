@@ -3,14 +3,14 @@ using UnityEngine;
 [DefaultExecutionOrder(100)]
 public class BotController : MonoBehaviour
 {   
-    private BotBehaviourInfo[] botBehaviourInfo;
-    private BotBehaviourRuntime[] behaviourRuntime;
+    private BehaviourInfo[] botBehaviourInfo;
+    private BehaviourRuntime[] behaviourRuntime;
     private SkillController skillController;
     void Awake()
     {
         skillController = GetComponent<SkillController>();
-        botBehaviourInfo = new BotBehaviourInfo[skillController.skillInfo.Length];
-        behaviourRuntime = new BotBehaviourRuntime[skillController.skillInfo.Length];
+        botBehaviourInfo = new BehaviourInfo[skillController.skillInfo.Length];
+        behaviourRuntime = new BehaviourRuntime[skillController.skillInfo.Length];
         
     }
     void Start()
@@ -20,7 +20,7 @@ public class BotController : MonoBehaviour
             if (skillController.skillInfo[i] != null && skillController.skillInfo[i].botBehaviourInfo != null)
             {
                 botBehaviourInfo[i] = skillController.skillInfo[i].botBehaviourInfo;
-                behaviourRuntime[i] = botBehaviourInfo[i].CreateBotBehaviourRuntime();
+                behaviourRuntime[i] = botBehaviourInfo[i].CreateBehaviourRuntime();
                 behaviourRuntime[i].Initialize(botBehaviourInfo[i], this, skillController, i, GetComponent<FighterLogic>());
             }
         }

@@ -13,6 +13,6 @@ public abstract class SkillInfo : ScriptableObject
     public GameObject aimingPrefab;
     public GameObject executePrefab;
     [Header("BotBehaviour")]
-    public BotBehaviourInfo botBehaviourInfo;
+    public BehaviourInfo botBehaviourInfo;
     public abstract SkillRuntime CreateSkillRuntime();
 }

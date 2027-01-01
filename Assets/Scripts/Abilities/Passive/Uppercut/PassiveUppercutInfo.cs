@@ -1,14 +1,14 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "newUppercutInfo", menuName = "Fighter/PassiveInfo/Uppercut")]
-public class UppercutInfo : PassiveInfo
+[CreateAssetMenu(fileName = "newPassiveUppercut", menuName = "Fighter/PassiveInfo/Uppercut")]
+public class PassiveUppercutInfo : PassiveInfo
 {
     public override PassiveRuntime CreatePassiveRuntime()
     {
-        return new UppercutRuntime();
+        return new PassiveUppercutRuntime();
     }
 }
-public class UppercutRuntime : PassiveRuntime
+public class PassiveUppercutRuntime : PassiveRuntime
 {
     protected override bool Condition(FighterLogic other)
     {
