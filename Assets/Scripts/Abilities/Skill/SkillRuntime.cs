@@ -19,17 +19,16 @@ public abstract class SkillRuntime
     }
     public void Aiming(Transform target)
     {
-        if (!isAvailable) return;
+        if (!isAvailable || owner.IsDead) return;
         OnAiming(target);
     }
     public void CancelAiming()
     {
-        if (!isAvailable) return;
         OnCancelAiming();
     }
     public bool Execute(Transform target)
     {   
-        if (!isAvailable ) return false;
+        if (!isAvailable || owner.IsDead) return false;
         //visual
         if (info.skillAnimation != null)
         {

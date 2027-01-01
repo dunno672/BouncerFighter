@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[DefaultExecutionOrder(100)]
 public class BotController : MonoBehaviour
 {   
     private BehaviourInfo[] botBehaviourInfo;

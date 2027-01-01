@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class FighterLogic : MonoBehaviour
@@ -10,8 +11,6 @@ public class FighterLogic : MonoBehaviour
 
     [Header("Health")]
     [SerializeField] private int currentHealth;
-    private PassiveController passiveController;
-    private SkillController skillController;
 
     //[Header("Visual")]
     [HideInInspector] public SpriteRenderer visualSpriteRenderer;
@@ -26,20 +25,17 @@ public class FighterLogic : MonoBehaviour
     private FighterUI fighterUI;
 
     //Other
+    public bool IsDead { get; private set; }
     private FighterMover fighterMover;
-    private Vector3 originalPosition;
     [HideInInspector] public Transform target;
+    
     void Awake()
     {   
         //Info
         gameObject.name += " " + fighterInfo.fighterName;
         fighterMover = GetComponent<FighterMover>();
         fighterMover.SetBaseSpeed(fighterInfo.baseSpeed);
-        passiveController = GetComponent<PassiveController>();
-        skillController = GetComponent<SkillController>();
         //Visual
-        visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        visualSpriteRenderer.sprite = fighterInfo.fighterSprite;
         visualAnimator = GetComponentInChildren<Animator>();
         //VFX
         fighterVFX = GetComponentInChildren<FighterVFX>();
@@ -50,10 +46,12 @@ public class FighterLogic : MonoBehaviour
     {   
         currentHealth = fighterInfo.maxHealth;
         OnHealthChanged();
-        originalPosition = transform.position;
     }
     void Start()
     {   
+        //visual
+        visualSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        visualSpriteRenderer.sprite = fighterInfo.fighterSprite;
         //find opponent
         GameObject[] fighters = GameObject.FindGameObjectsWithTag("Fighter");
         foreach (GameObject obj in fighters)
@@ -82,6 +80,7 @@ public class FighterLogic : MonoBehaviour
     //logic
     public void TakeDamage(int damage)
     {
+        if (IsDead) return;
         currentHealth = Mathf.Max(0, currentHealth - damage);
         Debug.Log(gameObject.name + $" taken {damage} damage!");
         OnHealthChanged();
@@ -125,22 +124,21 @@ public class FighterLogic : MonoBehaviour
     }
     private void FighterDied()
     {
+        if (IsDead) return;
+        IsDead = true;
         Debug.Log(gameObject.name + " died!");
-        fighterMover.StopFighterMovement();
         visualAnimator.SetTrigger("Die");
-        transform.Find("Visual/VFX/VanishingAnim")?.GetComponent<Animator>().SetTrigger("Die");
         GetComponent<Collider2D>().enabled = false;
         fighterUI.HideFighterUI();
-        visualSpriteRenderer.flipY = visualSpriteRenderer.flipX;
         target = null;
-        //Destroy controllers
-        TryGetComponent<PassiveController>(out PassiveController passiveController);
-        if (passiveController != null) Destroy(passiveController);
-        TryGetComponent<SkillController>(out SkillController skillController);
-        if (skillController != null) Destroy(skillController);
-        TryGetComponent<BotController>(out BotController botController);
-        if (botController != null) Destroy(botController);
-        TryGetComponent<PlayerController>(out PlayerController playerController);
-        if (playerController != null) Destroy(playerController);
+        GetComponent<SkillController>()?.CancelAllAim();
+        if (TryGetComponent(out PlayerController playerController)) playerController.enabled = false;
+        if (TryGetComponent(out BotController botController)) botController.enabled = false;
+        StartCoroutine(DestroyCoroutine());
+    }
+    IEnumerator DestroyCoroutine()
+    {
+        yield return new WaitForSecondsRealtime(1.6f);
+        Destroy(gameObject);
     }
 }

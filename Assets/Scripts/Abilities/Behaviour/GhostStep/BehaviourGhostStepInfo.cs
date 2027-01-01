@@ -12,6 +12,6 @@ public class BehaviourGhostStepRuntime : BehaviourRuntime
 {
     protected override bool Condition()
     {
-        return skillController.transform.position.y < other.transform.position.y - 1f;
+        return other != null && skillController.transform.position.y < other.transform.position.y - 1f;
     }
 }

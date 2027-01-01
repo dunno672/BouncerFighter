@@ -36,6 +36,13 @@ public class SkillController : MonoBehaviour
             skillRuntime[index].CancelAiming();
         }
     }
+    public void CancelAllAim()
+    {
+        for (int i = 0; i < skillRuntime.Length; i++)
+        {
+            CancelAimSkill(i);
+        }
+    }
     public bool ExecuteSkill(int index, Transform target)
     {
         if (skillRuntime[index] != null)

@@ -21,6 +21,8 @@ public class SkillJabRuntime : SkillRuntime
         if (info.aimingPrefab != null)
         {
             aimingRuntime = Object.Instantiate(info.aimingPrefab, owner.transform);
+            SpriteRenderer aimingSpriteRenderer = aimingRuntime.GetComponentInChildren<SpriteRenderer>(true);
+            aimingSpriteRenderer.size = new Vector2(info.range, 0.6f);
             aimingRuntime.SetActive(false);
         }
         if (info.executePrefab != null)
